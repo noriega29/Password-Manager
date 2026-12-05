@@ -70,7 +70,7 @@ namespace Password_Manager
 
         private void AbrirConfiguracion_Click(object sender, RoutedEventArgs e)
         {
-            ContentFrame.Navigate(typeof(ConfiguracionPage), null, new DrillInNavigationTransitionInfo());
+            ContentFrame.Navigate(typeof(ConfiguracionPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
 
             // Permitir la selección solo mientras se marca Configuración
             SettingsNavItem.SelectsOnInvoked = true;

@@ -8,13 +8,54 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <NavigationView x:Name="nvSample">
+    <NavigationView
+        x:Name="SettingsNavView"
+        PaneDisplayMode="Left"
+        OpenPaneLength="200"
+        IsPaneToggleButtonVisible="False"
+        IsBackButtonVisible="Collapsed"
+        IsSettingsVisible="False"
+        SelectionChanged="SettingsNavView_SelectionChanged">
+
         <NavigationView.MenuItems>
-            <NavigationViewItem Icon="Play" Content="Menu Item1" Tag="SamplePage1" />
-            <NavigationViewItem Icon="Save" Content="Menu Item2" Tag="SamplePage2" />
-            <NavigationViewItem Icon="Refresh" Content="Menu Item3" Tag="SamplePage3" />
-            <NavigationViewItem Icon="Download" Content="Menu Item4" Tag="SamplePage4" />
+
+            <NavigationViewItem Content="Apariencia" Tag="AppearancePage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource PaletteIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Audio" Tag="AudioPage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource VolumeUpIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            
+            <NavigationViewItem Content="Cuenta" Tag="AccountPage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource PersonIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Drive" Tag="DrivePage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource CloudIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Generador" Tag="GeneratorSettingsPage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource ShieldLockIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+
+            <NavigationViewItem Content="Seguridad" Tag="SecurityPage">
+                <NavigationViewItem.Icon>
+                    <PathIcon Data="{Binding Source={StaticResource KeyIconData}}" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
         </NavigationView.MenuItems>
-        <Frame x:Name="contentFrame"/>
+        
+        <Frame x:Name="SettingsFrame"/>
     </NavigationView>
 </Page>
