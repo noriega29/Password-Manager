@@ -1,5 +1,7 @@
 using System.Numerics;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Password_Manager.Views;
 using Password_Manager.Services;
@@ -56,25 +58,27 @@ namespace Password_Manager
                     case "CasilleroPage":
                         ContentFrame.Navigate(typeof(CasilleroPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
                         break;
-
-                    case "ConfiguracionPage":
-                        break;
                 }
             }
         }
 
-        private void SettingsNavItem_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+        private void SettingsNavItem_Tapped(object sender, TappedRoutedEventArgs e)
         {
             // Abre el MenuFlyout adjunto al botón de Configuración
-            Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.ShowAttachedFlyout((Microsoft.UI.Xaml.FrameworkElement)sender);
+            Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
         }
 
-        private void AbrirConfiguracion_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void AbrirConfiguracion_Click(object sender, RoutedEventArgs e)
         {
             ContentFrame.Navigate(typeof(ConfiguracionPage), null, new DrillInNavigationTransitionInfo());
+
+            // Permitir la selección solo mientras se marca Configuración
+            SettingsNavItem.SelectsOnInvoked = true;
+            NavView.SelectedItem = SettingsNavItem;
+            SettingsNavItem.SelectsOnInvoked = false;
         }
 
-        private void CerrarSesion_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void CerrarSesion_Click(object sender, RoutedEventArgs e)
         {
 
         }
