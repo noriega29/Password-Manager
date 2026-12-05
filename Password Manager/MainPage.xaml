@@ -76,12 +76,6 @@
         </NavigationView.FooterMenuItems>
 
         <!-- Aquí adentro se cargarán todas tus pantallas -->
-        <Frame x:Name="ContentFrame">
-            <Frame.ContentTransitions>
-                <TransitionCollection>
-                    <NavigationThemeTransition  />
-                </TransitionCollection>
-            </Frame.ContentTransitions>
-        </Frame>
+        <Frame x:Name="ContentFrame" />
     </NavigationView>
 </Page>

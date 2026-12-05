@@ -9,6 +9,22 @@ namespace Password_Manager.Services
         private const string Numbers = "0123456789";
         private const string Symbols = "!@#$%^&*()-_=+[]{};:,.<>?/";
 
+        public int GetPoolSize(
+            bool useUppercase,
+            bool useLowercase,
+            bool useNumbers,
+            bool useSymbols)
+        {
+            int size = 0;
+
+            if (useUppercase) size += Uppercase.Length;
+            if (useLowercase) size += Lowercase.Length;
+            if (useNumbers) size += Numbers.Length;
+            if (useSymbols) size += Symbols.Length;
+
+            return size;
+        }
+
         public string Generate(
             int length,
             bool useUppercase,

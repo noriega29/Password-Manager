@@ -56,7 +56,9 @@
                     FontSize="28"
                     FontWeight="SemiBold"
                     Text="cW2tzRon3OcPKhIb"
-                    TextTrimming="CharacterEllipsis" />
+                    TextTrimming="CharacterEllipsis"
+                    Tapped="PasswordText_Tapped"
+                    ToolTipService.ToolTip="Clic para copiar" />
 
                 <!-- Botón Regenerar -->
                 <Button
@@ -64,12 +66,23 @@
                     ToolTipService.ToolTip="Generar nueva contraseña"
                     Background="Transparent"
                     Click="RegenerateButton_Click">
+                    
                     <PathIcon Data="{Binding Source={StaticResource ArrowClockwiseIconData}}" />
                 </Button>
 
                 <!-- Botón Copiar -->
-                <Button Grid.Column="2" ToolTipService.ToolTip="Copiar contraseña" Background="Transparent">
-                    <FontIcon FontSize="15" Glyph="&#xE8C8;" />
+                <Button
+                    Grid.Column="2"
+                    ToolTipService.ToolTip="Copiar contraseña"
+                    Background="Transparent"
+                    Click="CopyButton_Click">
+                    
+                    <Grid Width="14" Height="14">
+                        <FontIcon x:Name="CopyIcon" FontSize="14" Glyph="&#xE8C8;" />
+                        <PathIcon x:Name="CheckIcon"
+                                  Data="{Binding Source={StaticResource Check2IconData}}"
+                                  Visibility="Collapsed" />
+                    </Grid>
                 </Button>
 
             </Grid>

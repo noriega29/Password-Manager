@@ -1,6 +1,12 @@
+using Microsoft.UI;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Password_Manager.Services;
+using Windows.ApplicationModel.DataTransfer;
 
 namespace Password_Manager.Views
 {
@@ -12,6 +18,7 @@ namespace Password_Manager.Views
         private bool _isSymbolButtonActive = false;
 
         private readonly PasswordGenerator _generator = new();
+        private int _copyCount;
 
         public GeneradorPage()
         {
@@ -28,6 +35,31 @@ namespace Password_Manager.Views
                 _isLowerButtonActive,
                 _isNumberButtonActive,
                 _isSymbolButtonActive);
+
+            UpdateStrength();
+        }
+
+        private void UpdateStrength()
+        {
+            int poolSize = _generator.GetPoolSize(
+                _isUpperButtonActive,
+                _isLowerButtonActive,
+                _isNumberButtonActive,
+                _isSymbolButtonActive);
+
+            double bits = PasswordStrength.CalculateBits((int)LengthSlider.Value, poolSize);
+
+            var (text, color) = PasswordStrength.GetLevel(bits) switch
+            {
+                StrengthLevel.VeryWeak => ("Muy débil", ColorHelper.FromArgb(255, 239, 68, 68)),
+                StrengthLevel.Weak => ("Débil", ColorHelper.FromArgb(255, 249, 115, 22)),
+                StrengthLevel.Secure => ("Segura", ColorHelper.FromArgb(255, 234, 179, 8)),
+                _ => ("Muy segura", ColorHelper.FromArgb(255, 16, 185, 129))
+            };
+
+            SecurityLabel.Text = text;
+            SecurityProgressBar.Value = Math.Min(bits, 100);
+            SecurityProgressBar.Foreground = new SolidColorBrush(color);
         }
 
         private bool CanToggle(bool isActive)
@@ -42,19 +74,62 @@ namespace Password_Manager.Views
             return !isActive || activeCount > 1;
         }
 
-        private void RegenerateButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void RegenerateButton_Click(object sender, RoutedEventArgs e)
         {
             GeneratePassword();
         }
 
-        private void LengthSlider_ValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+        private async void CopyButton_Click(object sender, RoutedEventArgs e)
+        {
+            await CopyPassword();
+        }
+
+        private async void PasswordText_Tapped(object sender, TappedRoutedEventArgs e)
+        {
+            await CopyPassword();
+        }
+
+        private async Task CopyPassword()
+        {
+            var package = new DataPackage();
+            package.SetText(PasswordText.Text);
+
+            var options = new ClipboardContentOptions
+            {
+                IsAllowedInHistory = false,
+                IsRoamable = false
+            };
+
+            if (Clipboard.SetContentWithOptions(package, options))
+            {
+                Clipboard.Flush();
+                await ShowCopiedFeedback();
+            }
+        }
+
+        private async Task ShowCopiedFeedback()
+        {
+            int currentCopy = ++_copyCount;
+
+            CopyIcon.Visibility = Visibility.Collapsed;
+            CheckIcon.Visibility = Visibility.Visible;
+
+            await Task.Delay(1500);
+
+            if (currentCopy != _copyCount) return;
+
+            CheckIcon.Visibility = Visibility.Collapsed;
+            CopyIcon.Visibility = Visibility.Visible;
+        }
+
+        private void LengthSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
             if (PasswordText is null) return;
 
             GeneratePassword();
         }
 
-        private void UpperButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void UpperButton_Click(object sender, RoutedEventArgs e)
         {
             if (!CanToggle(_isUpperButtonActive)) return;
 
@@ -66,7 +141,7 @@ namespace Password_Manager.Views
             GeneratePassword();
         }
 
-        private void LowerButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void LowerButton_Click(object sender, RoutedEventArgs e)
         {
             if (!CanToggle(_isLowerButtonActive)) return;
             
@@ -78,7 +153,7 @@ namespace Password_Manager.Views
             GeneratePassword();
         }
 
-        private void NumberButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void NumberButton_Click(object sender, RoutedEventArgs e)
         {
             if (!CanToggle(_isNumberButtonActive)) return;
             
@@ -90,7 +165,7 @@ namespace Password_Manager.Views
             GeneratePassword();
         }
 
-        private void SymbolButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        private void SymbolButton_Click(object sender, RoutedEventArgs e)
         {
             if (!CanToggle(_isSymbolButtonActive)) return;
             

@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Animation;
 using Password_Manager.Views;
 
 namespace Password_Manager
@@ -22,15 +23,14 @@ namespace Password_Manager
                 switch (tag)
                 {
                     case "GeneradorPage":
-                        ContentFrame.Navigate(typeof(GeneradorPage));
+                        ContentFrame.Navigate(typeof(GeneradorPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromLeft });
                         break;
 
                     case "CasilleroPage":
-                        ContentFrame.Navigate(typeof(CasilleroPage));
+                        ContentFrame.Navigate(typeof(CasilleroPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
                         break;
 
                     case "ConfiguracionPage":
-                        
                         break;
                 }
             }
@@ -44,7 +44,7 @@ namespace Password_Manager
 
         private void AbrirConfiguracion_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
         {
-            ContentFrame.Navigate(typeof(ConfiguracionPage));
+            ContentFrame.Navigate(typeof(ConfiguracionPage), null, new DrillInNavigationTransitionInfo());
         }
 
         private void CerrarSesion_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
