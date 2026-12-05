@@ -1,5 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
-using WinUI_Blank_App.Views;
+using Password_Manager.Views;
 
 namespace Password_Manager
 {
