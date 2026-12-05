@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Password Manager (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Password Manager (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
