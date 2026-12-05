@@ -76,6 +76,22 @@
         </NavigationView.FooterMenuItems>
 
         <!-- Aquí adentro se cargarán todas tus pantallas -->
-        <Frame x:Name="ContentFrame" />
+        <Grid>
+            <Frame x:Name="ContentFrame" />
+
+            <!-- Notificaciones -->
+            <InfoBar
+                x:Name="NotificationBar"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="16"
+                MaxWidth="360"
+                IsOpen="False">
+
+                <InfoBar.Shadow>
+                    <ThemeShadow x:Name="NotificationShadow" />
+                </InfoBar.Shadow>
+            </InfoBar>
+        </Grid>
     </NavigationView>
 </Page>

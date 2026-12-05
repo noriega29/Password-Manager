@@ -1,17 +1,44 @@
+using System.Numerics;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
 using Password_Manager.Views;
+using Password_Manager.Services;
 
 namespace Password_Manager
 {
     public sealed partial class MainPage : Page
     {
+        private int _notificationCount;
+
         public MainPage()
         {
             InitializeComponent();
 
+            // Sombra de la notificación
+            NotificationShadow.Receivers.Add(ContentFrame);
+            NotificationBar.Translation = new Vector3(0, 0, 32);
+
             // Seleccionar "Generador" por defecto al abrir la app
             NavView.SelectedItem = NavView.MenuItems[0];
+
+            NotificationService.NotificationRequested += ShowNotification;
+        }
+
+        private async void ShowNotification(string message, InfoBarSeverity severity)
+        {
+            int currentNotification = ++_notificationCount;
+
+            NotificationBar.Message = message;
+            NotificationBar.Severity = severity;
+            NotificationBar.IsOpen = true;
+
+            if (severity is InfoBarSeverity.Warning or InfoBarSeverity.Error) return;
+
+            await Task.Delay(3000);
+
+            if (currentNotification != _notificationCount) return;
+
+            NotificationBar.IsOpen = false;
         }
 
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
