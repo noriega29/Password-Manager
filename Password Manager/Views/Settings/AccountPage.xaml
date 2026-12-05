@@ -13,6 +13,6 @@
             Margin="24"
             FontSize="24"
             FontWeight="SemiBold"
-            Text="Drive" />
+            Text="Cuenta" />
     </Grid>
 </Page>
