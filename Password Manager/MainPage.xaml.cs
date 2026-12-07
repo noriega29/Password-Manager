@@ -24,6 +24,24 @@ namespace Password_Manager
             NavView.SelectedItem = NavView.MenuItems[0];
 
             NotificationService.NotificationRequested += ShowNotification;
+
+            Loaded += MainPage_Loaded;
+        }
+
+        private async void MainPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (AppPaths.TryPrepareDataDirectory(out string? errorMessage)) return;
+
+            var dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                Title = "No se pueden guardar los datos",
+                Content = errorMessage,
+                CloseButtonText = "Cerrar"
+            };
+
+            await dialog.ShowAsync();
+            Application.Current.Exit();
         }
 
         private async void ShowNotification(string message, InfoBarSeverity severity)
