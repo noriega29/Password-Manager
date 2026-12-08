@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Password_Manager.Data;
 using Password_Manager.Views;
 using Password_Manager.Services;
 
@@ -30,13 +31,31 @@ namespace Password_Manager
 
         private async void MainPage_Loaded(object sender, RoutedEventArgs e)
         {
-            if (AppPaths.TryPrepareDataDirectory(out string? errorMessage)) return;
+            if (!AppPaths.TryPrepareDataDirectory(out string? errorMessage))
+            {
+                await ShowFatalErrorAsync("No se pueden guardar los datos", errorMessage ?? "");
+                return;
+            }
 
+            try
+            {
+                DatabaseInitializer.Initialize();
+            }
+            catch (Exception ex)
+            {
+                await ShowFatalErrorAsync(
+                    "No se pudo preparar la base de datos",
+                    $"{ex.Message}\n\nSi existe una copia de seguridad, está en:\n{AppPaths.BackupsDirectory}");
+            }
+        }
+
+        private async Task ShowFatalErrorAsync(string title, string message)
+        {
             var dialog = new ContentDialog
             {
                 XamlRoot = XamlRoot,
-                Title = "No se pueden guardar los datos",
-                Content = errorMessage,
+                Title = title,
+                Content = message,
                 CloseButtonText = "Cerrar"
             };
 
