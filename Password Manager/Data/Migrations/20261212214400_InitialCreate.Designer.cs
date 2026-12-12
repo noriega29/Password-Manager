@@ -11,7 +11,7 @@ using Password_Manager.Data;
 namespace Password_Manager.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261207224544_InitialCreate")]
+    [Migration("20261212214400_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -29,7 +29,7 @@ namespace Password_Manager.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("KdfIterations")
+                    b.Property<int>("PasswordKdfIterations")
                         .HasColumnType("INTEGER");
 
                     b.Property<byte[]>("PasswordSalt")
@@ -39,6 +39,9 @@ namespace Password_Manager.Data.Migrations
                     b.Property<byte[]>("PasswordWrappedKey")
                         .IsRequired()
                         .HasColumnType("BLOB");
+
+                    b.Property<int>("RecoveryKdfIterations")
+                        .HasColumnType("INTEGER");
 
                     b.Property<byte[]>("RecoverySalt")
                         .IsRequired()

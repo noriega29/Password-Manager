@@ -18,9 +18,10 @@ namespace Password_Manager.Data.Migrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     Username = table.Column<string>(type: "TEXT", nullable: false, collation: "NOCASE"),
-                    KdfIterations = table.Column<int>(type: "INTEGER", nullable: false),
+                    PasswordKdfIterations = table.Column<int>(type: "INTEGER", nullable: false),
                     PasswordSalt = table.Column<byte[]>(type: "BLOB", nullable: false),
                     PasswordWrappedKey = table.Column<byte[]>(type: "BLOB", nullable: false),
+                    RecoveryKdfIterations = table.Column<int>(type: "INTEGER", nullable: false),
                     RecoverySalt = table.Column<byte[]>(type: "BLOB", nullable: false),
                     RecoveryWrappedKey = table.Column<byte[]>(type: "BLOB", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false),

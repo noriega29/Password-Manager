@@ -26,7 +26,7 @@ namespace Password_Manager.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("KdfIterations")
+                    b.Property<int>("PasswordKdfIterations")
                         .HasColumnType("INTEGER");
 
                     b.Property<byte[]>("PasswordSalt")
@@ -36,6 +36,9 @@ namespace Password_Manager.Data.Migrations
                     b.Property<byte[]>("PasswordWrappedKey")
                         .IsRequired()
                         .HasColumnType("BLOB");
+
+                    b.Property<int>("RecoveryKdfIterations")
+                        .HasColumnType("INTEGER");
 
                     b.Property<byte[]>("RecoverySalt")
                         .IsRequired()
