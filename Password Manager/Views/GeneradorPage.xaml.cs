@@ -6,7 +6,6 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Password_Manager.Services;
-using Windows.ApplicationModel.DataTransfer;
 
 namespace Password_Manager.Views
 {
@@ -91,18 +90,8 @@ namespace Password_Manager.Views
 
         private async Task CopyPassword()
         {
-            var package = new DataPackage();
-            package.SetText(PasswordText.Text);
-
-            var options = new ClipboardContentOptions
+            if (ClipboardService.CopySensitiveText(PasswordText.Text))
             {
-                IsAllowedInHistory = false,
-                IsRoamable = false
-            };
-
-            if (Clipboard.SetContentWithOptions(package, options))
-            {
-                Clipboard.Flush();
                 await ShowCopiedFeedback();
             }
         }
