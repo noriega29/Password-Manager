@@ -11,7 +11,7 @@
             File.Exists(Path.Combine(AppContext.BaseDirectory, PortableMarkerFileName));
 
         // Carpeta donde se guardan todos los datos del usuario
-        public static string DataDirectory { get; } = IsPortable
+        public static string DataDirectory { get; internal set; } = IsPortable
             ? Path.Combine(AppContext.BaseDirectory, PortableDataFolderName)
             : Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
