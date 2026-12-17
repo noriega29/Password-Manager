@@ -18,7 +18,7 @@
 
         <Grid ColumnSpacing="8">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
@@ -33,15 +33,20 @@
 
             <Button
                 Grid.Column="1"
+                Padding="10,5,10,5"
+                BorderThickness="0"
                 Background="Transparent"
                 Click="CopyButton_Click"
                 ToolTipService.ToolTip="Copiar código">
 
-                <Grid Width="14" Height="14">
-                    <FontIcon x:Name="CopyIcon" FontSize="14" Glyph="&#xE8C8;" />
-                    <PathIcon x:Name="CheckIcon"
-                              Data="{Binding Source={StaticResource Check2IconData}}"
-                              Visibility="Collapsed" />
+                <Grid>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="CopyIcon" Data="{Binding Source={StaticResource CopyIconData}}" />
+                    </Viewbox>
+                    
+                    <Viewbox Width="24" Height="24">
+                        <PathIcon x:Name="CheckIcon" Data="{Binding Source={StaticResource Check2IconData}}" Visibility="Collapsed" />
+                    </Viewbox>
                 </Grid>
             </Button>
         </Grid>
