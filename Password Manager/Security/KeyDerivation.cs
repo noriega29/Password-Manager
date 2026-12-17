@@ -7,7 +7,7 @@ namespace Password_Manager.Security
     {
         public const int SaltSize = 16;
         public const int KeySize = 32;
-        public const int DefaultIterations = 600_000;
+        public const int DefaultIterations = 3_000_000;
 
         public static byte[] GenerateSalt()
         {
