@@ -24,7 +24,9 @@
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem Content="Casillero" Tag="CasilleroPage">
+            <NavigationViewItem
+                x:Name="CasilleroNavItem" Content="Casillero" Tag="CasilleroPage">
+                
                 <NavigationViewItem.Icon>
                     <PathIcon Data="{Binding Source={StaticResource LockIconData}}" />
                 </NavigationViewItem.Icon>
@@ -38,9 +40,15 @@
             <!-- Texto de bienvenida (oculto hasta que inicie sesión) -->
             <NavigationViewItem
                 x:Name="WelcomeItem"
-                Content="Bienvenido, Nombre de usuario"
-                IsEnabled="False"
-                Visibility="Collapsed" />
+                IsHitTestVisible="False"
+                IsTabStop="False"
+                SelectsOnInvoked="False"
+                Visibility="Collapsed">
+
+                <TextBlock FontStyle="Italic">
+                    <Run Text="Bienvenido, " /><Run x:Name="WelcomeNameRun" FontWeight="Bold" /><Run Text="." />
+                </TextBlock>
+            </NavigationViewItem>
 
             <!-- Botón de Configuración -->
             <NavigationViewItem
@@ -62,9 +70,11 @@
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
 
-                        <MenuFlyoutSeparator />
+                        <MenuFlyoutSeparator x:Name="LogoutSeparator" />
 
-                        <MenuFlyoutItem Click="CerrarSesion_Click" Text="Cerrar sesión">
+                        <MenuFlyoutItem
+                            x:Name="LogoutItem" Click="CerrarSesion_Click" Text="Cerrar sesión">
+                            
                             <MenuFlyoutItem.Icon>
                                 <PathIcon Data="{Binding Source={StaticResource BoxArrowRightIconData}}" />
                             </MenuFlyoutItem.Icon>

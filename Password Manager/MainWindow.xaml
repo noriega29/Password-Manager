@@ -12,8 +12,8 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Border BorderBrush="#3B82F6" BorderThickness="1">
-            <Grid>
+    <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1">
+        <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />

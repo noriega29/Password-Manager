@@ -13,6 +13,14 @@ namespace Password_Manager
     {
         private int _notificationCount;
 
+        // Orden de las páginas en la barra, de izquierda a derecha.
+        private static readonly Type[] PageOrder =
+        [
+            typeof(GeneradorPage),
+            typeof(CasilleroPage),
+            typeof(ConfiguracionPage)
+        ];
+
         public MainPage()
         {
             InitializeComponent();
@@ -25,6 +33,10 @@ namespace Password_Manager
             NavView.SelectedItem = NavView.MenuItems[0];
 
             NotificationService.NotificationRequested += ShowNotification;
+
+            // MainPage vive tanto como la app, así que no hace falta dejar de escuchar.
+            SessionService.SessionChanged += OnSessionChanged;
+            UpdateSessionUi();
 
             Loaded += MainPage_Loaded;
         }
@@ -80,6 +92,46 @@ namespace Password_Manager
             NotificationBar.IsOpen = false;
         }
 
+        // El aviso puede llegar desde un hilo de segundo plano (el inicio de sesión se ejecuta allí),
+        // y solo el hilo de la interfaz puede tocar la pantalla.
+        private void OnSessionChanged()
+        {
+            DispatcherQueue.TryEnqueue(UpdateSessionUi);
+        }
+
+        // Muestra "Bienvenido" y la opción de cerrar sesión solo si hay una sesión abierta.
+        private void UpdateSessionUi()
+        {
+            bool isLoggedIn = SessionService.IsLoggedIn;
+
+            if (isLoggedIn)
+            {
+                WelcomeNameRun.Text = SessionService.CurrentUsername ?? string.Empty;
+            }
+
+            Visibility visibility = isLoggedIn ? Visibility.Visible : Visibility.Collapsed;
+
+            WelcomeItem.Visibility = visibility;
+            LogoutSeparator.Visibility = visibility;
+            LogoutItem.Visibility = visibility;
+        }
+
+        // Navega con una animación que depende de la posición: si la página nueva está más a la
+        // izquierda que la actual, entra desde la izquierda; en cualquier otro caso, desde la derecha.
+        private void NavigateTo(Type page)
+        {
+            int previous = Array.IndexOf(PageOrder, ContentFrame.Content?.GetType());
+            int next = Array.IndexOf(PageOrder, page);
+
+            // Al abrir la app todavía no hay página (previous es -1): se entra desde la izquierda, como antes.
+            bool fromLeft = previous < 0 || next < previous;
+
+            ContentFrame.Navigate(page, null, new SlideNavigationTransitionInfo
+            {
+                Effect = fromLeft ? SlideNavigationTransitionEffect.FromLeft : SlideNavigationTransitionEffect.FromRight
+            });
+        }
+
         private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
             if (args.SelectedItemContainer is NavigationViewItem selectedItem)
@@ -89,11 +141,11 @@ namespace Password_Manager
                 switch (tag)
                 {
                     case "GeneradorPage":
-                        ContentFrame.Navigate(typeof(GeneradorPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromLeft });
+                        NavigateTo(typeof(GeneradorPage));
                         break;
 
                     case "CasilleroPage":
-                        ContentFrame.Navigate(typeof(CasilleroPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
+                        NavigateTo(typeof(CasilleroPage));
                         break;
                 }
             }
@@ -107,7 +159,7 @@ namespace Password_Manager
 
         private void AbrirConfiguracion_Click(object sender, RoutedEventArgs e)
         {
-            ContentFrame.Navigate(typeof(ConfiguracionPage), null, new SlideNavigationTransitionInfo() { Effect = SlideNavigationTransitionEffect.FromRight });
+            NavigateTo(typeof(ConfiguracionPage));
 
             // Permitir la selección solo mientras se marca Configuración
             SettingsNavItem.SelectsOnInvoked = true;
@@ -117,7 +169,13 @@ namespace Password_Manager
 
         private void CerrarSesion_Click(object sender, RoutedEventArgs e)
         {
+            AuthService.Logout();
 
+            // Siempre se vuelve a Casillero, que sin sesión muestra el inicio de sesión.
+            // Si ya estaba en Casillero no cambia de pestaña: CasilleroPage se entera sola.
+            NavView.SelectedItem = CasilleroNavItem;
+
+            NotificationService.Show("Sesión cerrada.", InfoBarSeverity.Success);
         }
     }
 }

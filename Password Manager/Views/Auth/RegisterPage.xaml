@@ -10,7 +10,6 @@
 
     <Grid>
         <StackPanel
-            x:Name="FormPanel"
             Width="360"
             VerticalAlignment="Center"
             Spacing="16">
@@ -84,6 +83,7 @@
 
             <Button
                 HorizontalAlignment="Stretch"
+                Click="GoToLoginButton_Click"
                 Content="Iniciar sesión" />
         </StackPanel>
     </Grid>

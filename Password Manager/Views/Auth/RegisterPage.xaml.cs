@@ -60,6 +60,16 @@ namespace Password_Manager.Views.Auth
             }
         }
 
+        // Se vuelve a Login con GoBack en lugar de navegar hacia delante:
+        // así el historial no crece cada vez que el usuario va y viene entre las dos.
+        private void GoToLoginButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (Frame.CanGoBack)
+            {
+                Frame.GoBack();
+            }
+        }
+
         // Muestra el código y, solo si el usuario confirma, guarda la cuenta.
         private async Task FinishRegistrationAsync(PendingRegistration pending)
         {

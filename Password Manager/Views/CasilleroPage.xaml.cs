@@ -12,6 +12,7 @@ namespace Password_Manager.Views
         // Cada página nueva de Casillero agrega una línea aquí.
         private static readonly Dictionary<Type, string> Titles = new()
         {
+            [typeof(LoginPage)] = "Inicia sesión",
             [typeof(RegisterPage)] = "Crear cuenta",
             [typeof(PlatformsPage)] = "Plataformas"
         };
@@ -25,15 +26,21 @@ namespace Password_Manager.Views
             // SessionChanged es un evento estático: vive tanto como la app.
             // Hay que dejar de escucharlo al salir; si no, cada visita a Casillero
             // dejaría una página "fantasma" escuchando y reaccionando.
-            Loaded += (_, _) => SessionService.SessionChanged += ShowPageForSession;
-            Unloaded += (_, _) => SessionService.SessionChanged -= ShowPageForSession;
+            Loaded += (_, _) => SessionService.SessionChanged += OnSessionChanged;
+            Unloaded += (_, _) => SessionService.SessionChanged -= OnSessionChanged;
+        }
+
+        // El aviso puede llegar desde un hilo de segundo plano (el inicio de sesión se ejecuta allí),
+        // y solo el hilo de la interfaz puede cambiar de página. Por eso se le pide el cambio.
+        private void OnSessionChanged()
+        {
+            DispatcherQueue.TryEnqueue(ShowPageForSession);
         }
 
         // Con la sesión abierta se muestra Plataformas; sin sesión, la pantalla de acceso.
-        // TEMPORAL (hasta la K3): la pantalla de acceso es el registro, porque aún no existe LoginPage.
         private void ShowPageForSession()
         {
-            Type page = SessionService.IsLoggedIn ? typeof(PlatformsPage) : typeof(RegisterPage);
+            Type page = SessionService.IsLoggedIn ? typeof(PlatformsPage) : typeof(LoginPage);
 
             CasilleroFrame.Navigate(page);
 
