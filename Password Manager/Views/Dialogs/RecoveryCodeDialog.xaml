@@ -16,6 +16,12 @@
             Text="Si olvidas tu contraseña maestra, este código es la única forma de recuperar tu cuenta. No volverá a mostrarse."
             TextWrapping="Wrap" />
 
+        <TextBlock
+            x:Name="NoticeText"
+            FontWeight="SemiBold"
+            TextWrapping="Wrap"
+            Visibility="Collapsed" />
+
         <Grid ColumnSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />

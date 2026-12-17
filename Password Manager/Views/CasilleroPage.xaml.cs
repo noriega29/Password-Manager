@@ -14,6 +14,8 @@ namespace Password_Manager.Views
         {
             [typeof(LoginPage)] = "Inicia sesión",
             [typeof(RegisterPage)] = "Crear cuenta",
+            [typeof(RecoverPage)] = "¿Olvidaste tu contraseña?",
+            [typeof(ResetPasswordPage)] = "Crear nueva contraseña",
             [typeof(PlatformsPage)] = "Plataformas"
         };
 

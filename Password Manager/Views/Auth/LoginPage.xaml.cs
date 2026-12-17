@@ -51,6 +51,11 @@ namespace Password_Manager.Views.Auth
             Frame.Navigate(typeof(RegisterPage));
         }
 
+        private void ForgotPasswordButton_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(RecoverPage));
+        }
+
         private void UsernameBox_TextChanged(object sender, TextChangedEventArgs e)
         {
             HideError();

@@ -60,6 +60,7 @@
                     Padding="0"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
+                    Click="ForgotPasswordButton_Click"
                     Content="¿Olvidaste tu contraseña?" />
             </Grid>
 

@@ -8,17 +8,24 @@ namespace Password_Manager.Views.Dialogs
     {
         private int _copyCount;
 
-        public RecoveryCodeDialog(string recoveryCode)
+        public RecoveryCodeDialog(string recoveryCode, string? notice = null)
         {
             InitializeComponent();
 
             CodeText.Text = recoveryCode;
+
+            // El aviso es opcional: solo se muestra si alguien lo envía.
+            if (notice is not null)
+            {
+                NoticeText.Text = notice;
+                NoticeText.Visibility = Visibility.Visible;
+            }
         }
 
         // Muestra el diálogo y devuelve true solo si el usuario pulsó Continuar.
-        public static async Task<bool> ShowAsync(XamlRoot xamlRoot, string recoveryCode)
+        public static async Task<bool> ShowAsync(XamlRoot xamlRoot, string recoveryCode, string? notice = null)
         {
-            var dialog = new RecoveryCodeDialog(recoveryCode) { XamlRoot = xamlRoot };
+            var dialog = new RecoveryCodeDialog(recoveryCode, notice) { XamlRoot = xamlRoot };
 
             return await dialog.ShowAsync() == ContentDialogResult.Primary;
         }
