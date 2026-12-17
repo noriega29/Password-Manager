@@ -9,8 +9,20 @@ namespace Password_Manager.Views.Auth
         public LoginPage()
         {
             InitializeComponent();
+
+            // Si hay un usuario recordado, se rellena el campo y el cursor va directo a la contraseña.
+            string? rememberedUsername = SettingsService.Load().RememberedUsername;
+
+            if (!string.IsNullOrEmpty(rememberedUsername))
+            {
+                UsernameBox.Text = rememberedUsername;
+                RememberCheckBox.IsChecked = true;
+
+                // El foco solo se puede dar cuando la página ya está en pantalla.
+                Loaded += (_, _) => PasswordBox.Focus(FocusState.Programmatic);
+            }
         }
-        
+
         private async void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             HideError();
@@ -18,6 +30,8 @@ namespace Password_Manager.Views.Auth
             // Se leen aquí, en el hilo de la pantalla: el segundo plano no debe tocar los campos.
             string username = UsernameBox.Text;
             string password = PasswordBox.Password;
+
+            bool remember = RememberCheckBox.IsChecked == true;
 
             SetBusy(true);
 
@@ -34,6 +48,9 @@ namespace Password_Manager.Views.Auth
                 }
 
                 // La sesión ya está abierta: CasilleroPage lo nota y cambia de página.
+                // Se recuerda (o se olvida) el usuario según la casilla.
+                SaveRememberedUsername(remember);
+
                 PasswordBox.Password = string.Empty;
             }
             catch (Exception)
@@ -44,6 +61,17 @@ namespace Password_Manager.Views.Auth
             {
                 SetBusy(false);
             }
+        }
+
+        // Guarda el nombre tal como está en la cuenta (no como lo escribió el usuario) o lo olvida.
+        // Es una comodidad: si no se puede guardar, el inicio de sesión no se interrumpe.
+        private static void SaveRememberedUsername(bool remember)
+        {
+            AppSettings settings = SettingsService.Load();
+
+            settings.RememberedUsername = remember ? SessionService.CurrentUsername : null;
+
+            SettingsService.Save(settings);
         }
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
