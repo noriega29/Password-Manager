@@ -24,6 +24,13 @@ namespace Password_Manager.Services
 
             _muted = settings.SoundsMuted;
             _volume = Math.Clamp(settings.SoundVolume, 0, 100);
+
+            // El volumen se le da a los reproductores ahora, no justo antes de sonar:
+            // así Windows ya lo aplicó cuando llega el momento de reproducir.
+            foreach (MediaPlayer player in Players.Values)
+            {
+                player.Volume = _volume / 100.0;
+            }
         }
 
         // Crea los reproductores por adelantado para que el primer sonido no tenga retraso.
@@ -50,7 +57,6 @@ namespace Password_Manager.Services
             {
                 MediaPlayer player = GetPlayer(effect);
 
-                player.Volume = _volume / 100.0;
                 player.PlaybackSession.Position = TimeSpan.Zero;
                 player.Play();
             }
@@ -69,6 +75,7 @@ namespace Password_Manager.Services
                 player = new MediaPlayer
                 {
                     AutoPlay = false,
+                    Volume = _volume / 100.0,
                     Source = MediaSource.CreateFromUri(new Uri(path))
                 };
 
