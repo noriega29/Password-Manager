@@ -6,6 +6,7 @@
     xmlns:local="using:Password_Manager.Views.Auth"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:Password_Manager.Views.Controls"
     mc:Ignorable="d">
 
     <Grid>
@@ -21,7 +22,7 @@
 
             <!-- Contraseña + mensaje de error de acceso -->
             <StackPanel>
-                <PasswordBox
+                <controls:PasswordField
                     x:Name="PasswordBox"
                     Header="Contraseña"
                     PasswordChanged="PasswordBox_PasswordChanged" />

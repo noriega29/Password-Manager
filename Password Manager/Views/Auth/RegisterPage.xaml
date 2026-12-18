@@ -6,6 +6,7 @@
     xmlns:local="using:Password_Manager.Views.Auth"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:Password_Manager.Views.Controls"
     mc:Ignorable="d">
 
     <Grid>
@@ -31,12 +32,12 @@
 
             <!-- Contraseña -->
             <StackPanel Spacing="4">
-                <PasswordBox
+                <controls:PasswordField
                     x:Name="PasswordBox"
                     Header="Contraseña"
                     PasswordChanged="PasswordBox_PasswordChanged"
                     PlaceholderText="Mínimo 12 caracteres" />
-                
+
                 <TextBlock
                     x:Name="PasswordError"
                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
@@ -46,12 +47,12 @@
 
             <!-- Confirmar contraseña -->
             <StackPanel Spacing="4">
-                <PasswordBox
+                <controls:PasswordField
                     x:Name="ConfirmPasswordBox"
                     Header="Confirmar contraseña"
                     PasswordChanged="ConfirmPasswordBox_PasswordChanged"
                     PlaceholderText="Repite la contraseña" />
-                
+
                 <TextBlock
                     x:Name="ConfirmPasswordError"
                     Foreground="{ThemeResource SystemFillColorCriticalBrush}"
