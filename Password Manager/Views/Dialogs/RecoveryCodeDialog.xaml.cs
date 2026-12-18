@@ -49,6 +49,8 @@ namespace Password_Manager.Views.Dialogs
         {
             if (!ClipboardService.CopySensitiveText(CodeText.Text)) return;
 
+            SoundService.Play(SoundEffect.Copy);
+
             int currentCopy = ++_copyCount;
 
             CopyIcon.Visibility = Visibility.Collapsed;

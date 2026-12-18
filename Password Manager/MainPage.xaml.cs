@@ -49,6 +49,10 @@ namespace Password_Manager
                 return;
             }
 
+            SoundService.Apply(SettingsService.Load());
+
+            SoundService.Preload();
+
             try
             {
                 DatabaseInitializer.Initialize();

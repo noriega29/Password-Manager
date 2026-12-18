@@ -8,11 +8,73 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    
+    <StackPanel
+        Margin="24"
+        MaxWidth="480"
+        HorizontalAlignment="Left"
+        Spacing="4">
+
+        <!-- Título -->
         <TextBlock
-            Margin="24"
+            Margin="0,0,0,20"
             FontSize="24"
             FontWeight="SemiBold"
             Text="Audio" />
-    </Grid>
+
+        <TextBlock Text="Nivel de sonido" />
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Bocina: más adelante silencia y reactiva los sonidos -->
+            <Button
+                x:Name="VolumeButton"
+                Grid.Column="0"
+                Padding="10,5"
+                Background="Transparent"
+                BorderThickness="0"
+                ToolTipService.ToolTip="Silenciar sonidos"
+                Click="VolumeButton_Click">
+
+                <Grid>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="VolumeMuteIcon" Data="{Binding Source={StaticResource VolumeMuteFillIconData}}" Visibility="Collapsed" />
+                    </Viewbox>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="VolumeOffIcon" Data="{Binding Source={StaticResource VolumeOffFillIconData}}" Visibility="Collapsed" />
+                    </Viewbox>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="VolumeDownIcon" Data="{Binding Source={StaticResource VolumeDownFillIconData}}" Visibility="Collapsed" />
+                    </Viewbox>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="VolumeMiddleIcon" Data="{Binding Source={StaticResource VolumeMiddleFillIconData}}" Visibility="Collapsed" />
+                    </Viewbox>
+                    <Viewbox Width="20" Height="20">
+                        <PathIcon x:Name="VolumeUpIcon" Data="{Binding Source={StaticResource VolumeUpFillIconData}}" Visibility="Collapsed" />
+                    </Viewbox>
+                </Grid>
+            </Button>
+
+            <Slider
+                x:Name="VolumeSlider"
+                Grid.Column="1"
+                Width="260"
+                Maximum="100"
+                Minimum="0"
+                Value="40"
+                IsThumbToolTipEnabled="False"
+                VerticalAlignment="Center" />
+
+            <TextBlock
+                Grid.Column="2"
+                FontWeight="Bold"
+                Text="{x:Bind VolumeSlider.Value, Mode=OneWay}"
+                VerticalAlignment="Center" />
+        </Grid>
+    </StackPanel>
 </Page>

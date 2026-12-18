@@ -92,6 +92,8 @@ namespace Password_Manager.Views
         {
             if (ClipboardService.CopySensitiveText(PasswordText.Text))
             {
+                SoundService.Play(SoundEffect.Copy);
+
                 await ShowCopiedFeedback();
             }
         }

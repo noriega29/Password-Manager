@@ -41,6 +41,40 @@ namespace Password_Manager.Tests.Services
         }
 
         [TestMethod]
+        public void Load_WithoutFile_SoundsAreOnAtFortyPercent()
+        {
+            AppSettings settings = SettingsService.Load();
+
+            Assert.IsFalse(settings.SoundsMuted);
+            Assert.AreEqual(40, settings.SoundVolume);
+        }
+
+        [TestMethod]
+        public void Save_ThenLoad_KeepsSoundSettings()
+        {
+            SettingsService.Save(new AppSettings { SoundsMuted = true, SoundVolume = 35 });
+
+            AppSettings loaded = SettingsService.Load();
+
+            Assert.IsTrue(loaded.SoundsMuted);
+            Assert.AreEqual(35, loaded.SoundVolume);
+        }
+
+        [TestMethod]
+        public void Load_WithOldFileWithoutSoundFields_UsesDefaults()
+        {
+            // Un settings.json de antes de existir los sonidos.
+            Directory.CreateDirectory(_tempDirectory);
+            File.WriteAllText(AppPaths.SettingsPath, "{ \"RememberedUsername\": \"usuario\" }");
+
+            AppSettings settings = SettingsService.Load();
+
+            Assert.AreEqual("usuario", settings.RememberedUsername);
+            Assert.IsFalse(settings.SoundsMuted);
+            Assert.AreEqual(40, settings.SoundVolume);
+        }
+
+        [TestMethod]
         public void Save_ThenLoad_ReturnsTheSameValues()
         {
             // La carpeta todavía no existe: Save debe crearla.
