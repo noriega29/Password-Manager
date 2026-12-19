@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Casilla con el texto centrado verticalmente respecto al cuadrito
+         y sin el ancho mínimo de 120 píxeles que trae por defecto. -->
+    <Style
+        x:Key="CenteredCheckBoxStyle"
+        TargetType="CheckBox"
+        BasedOn="{StaticResource DefaultCheckBoxStyle}">
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="8,0,0,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+</ResourceDictionary>

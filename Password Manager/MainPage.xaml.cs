@@ -25,6 +25,10 @@ namespace Password_Manager
         {
             InitializeComponent();
 
+            // Las preferencias del generador se cargan antes de seleccionar la primera pestaña:
+            // el Generador es la primera que se abre y necesita tenerlas ya listas.
+            GeneratorState.Apply(SettingsService.Load());
+
             // Sombra de la notificación
             NotificationShadow.Receivers.Add(ContentFrame);
             NotificationBar.Translation = new Vector3(0, 0, 32);

@@ -75,6 +75,56 @@ namespace Password_Manager.Tests.Services
         }
 
         [TestMethod]
+        public void Load_WithoutFile_GeneratorStartsWithTheDefaultPreferences()
+        {
+            AppSettings settings = SettingsService.Load();
+
+            Assert.AreEqual(16, settings.GeneratorLength);
+            Assert.IsTrue(settings.GeneratorUppercase);
+            Assert.IsTrue(settings.GeneratorLowercase);
+            Assert.IsTrue(settings.GeneratorNumbers);
+            Assert.IsFalse(settings.GeneratorSymbols);
+        }
+
+        [TestMethod]
+        public void Save_ThenLoad_KeepsGeneratorSettings()
+        {
+            SettingsService.Save(new AppSettings
+            {
+                GeneratorLength = 24,
+                GeneratorUppercase = false,
+                GeneratorLowercase = true,
+                GeneratorNumbers = false,
+                GeneratorSymbols = true
+            });
+
+            AppSettings loaded = SettingsService.Load();
+
+            Assert.AreEqual(24, loaded.GeneratorLength);
+            Assert.IsFalse(loaded.GeneratorUppercase);
+            Assert.IsTrue(loaded.GeneratorLowercase);
+            Assert.IsFalse(loaded.GeneratorNumbers);
+            Assert.IsTrue(loaded.GeneratorSymbols);
+        }
+
+        [TestMethod]
+        public void Load_WithOldFileWithoutGeneratorFields_UsesDefaults()
+        {
+            // Un settings.json de antes de existir las preferencias del generador.
+            Directory.CreateDirectory(_tempDirectory);
+            File.WriteAllText(AppPaths.SettingsPath, "{ \"SoundVolume\": 55 }");
+
+            AppSettings settings = SettingsService.Load();
+
+            Assert.AreEqual(55, settings.SoundVolume);
+            Assert.AreEqual(16, settings.GeneratorLength);
+            Assert.IsTrue(settings.GeneratorUppercase);
+            Assert.IsTrue(settings.GeneratorLowercase);
+            Assert.IsTrue(settings.GeneratorNumbers);
+            Assert.IsFalse(settings.GeneratorSymbols);
+        }
+
+        [TestMethod]
         public void Save_ThenLoad_ReturnsTheSameValues()
         {
             // La carpeta todavía no existe: Save debe crearla.

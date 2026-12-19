@@ -11,6 +11,7 @@
                 
                 <!-- Other merged dictionaries here -->
                 <ResourceDictionary Source="ms-appx:///Styles/Icons.xaml" />
+                <ResourceDictionary Source="ms-appx:///Styles/Controls.xaml" />
 
             </ResourceDictionary.MergedDictionaries>
             <!-- Other app resources here -->

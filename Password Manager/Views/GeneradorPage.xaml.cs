@@ -11,11 +11,6 @@ namespace Password_Manager.Views
 {
     public sealed partial class GeneradorPage : Page
     {
-        private bool _isUpperButtonActive = true;
-        private bool _isLowerButtonActive = true;
-        private bool _isNumberButtonActive = true;
-        private bool _isSymbolButtonActive = false;
-
         private readonly PasswordGenerator _generator = new();
         private int _copyCount;
 
@@ -23,17 +18,24 @@ namespace Password_Manager.Views
         {
             InitializeComponent();
 
+            // Primero se ponen los valores y recién después se escucha el deslizador:
+            // así poner el valor inicial no cuenta como un cambio del usuario.
+            LengthSlider.Value = GeneratorState.Length;
+            LengthSlider.ValueChanged += LengthSlider_ValueChanged;
+
+            UpdateCharacterIcons();
+
             GeneratePassword();
         }
 
         private void GeneratePassword()
         {
             PasswordText.Text = _generator.Generate(
-                (int)LengthSlider.Value,
-                _isUpperButtonActive,
-                _isLowerButtonActive,
-                _isNumberButtonActive,
-                _isSymbolButtonActive);
+                GeneratorState.Length,
+                GeneratorState.Uppercase,
+                GeneratorState.Lowercase,
+                GeneratorState.Numbers,
+                GeneratorState.Symbols);
 
             UpdateStrength();
         }
@@ -41,12 +43,12 @@ namespace Password_Manager.Views
         private void UpdateStrength()
         {
             int poolSize = _generator.GetPoolSize(
-                _isUpperButtonActive,
-                _isLowerButtonActive,
-                _isNumberButtonActive,
-                _isSymbolButtonActive);
+                GeneratorState.Uppercase,
+                GeneratorState.Lowercase,
+                GeneratorState.Numbers,
+                GeneratorState.Symbols);
 
-            double bits = PasswordStrength.CalculateBits((int)LengthSlider.Value, poolSize);
+            double bits = PasswordStrength.CalculateBits(GeneratorState.Length, poolSize);
 
             var (text, color) = PasswordStrength.GetLevel(bits) switch
             {
@@ -61,14 +63,30 @@ namespace Password_Manager.Views
             SecurityProgressBar.Foreground = new SolidColorBrush(color);
         }
 
+        // Pone los cuatro íconos de caracteres según lo que hay activo en GeneratorState.
+        private void UpdateCharacterIcons()
+        {
+            UpperImage.Source = CharacterIcon("A", GeneratorState.Uppercase);
+            LowerImage.Source = CharacterIcon("a-min", GeneratorState.Lowercase);
+            NumberImage.Source = CharacterIcon("1", GeneratorState.Numbers);
+            SymbolImage.Source = CharacterIcon("simbolo", GeneratorState.Symbols);
+        }
+
+        private static SvgImageSource CharacterIcon(string name, bool active)
+        {
+            string state = active ? "activo" : "inactivo";
+
+            return new SvgImageSource(new Uri($"ms-appx:///Assets/Icons/{name}-{state}.svg"));
+        }
+
         private bool CanToggle(bool isActive)
         {
             int activeCount = 0;
 
-            if (_isUpperButtonActive) activeCount++;
-            if (_isLowerButtonActive) activeCount++;
-            if (_isNumberButtonActive) activeCount++;
-            if (_isSymbolButtonActive) activeCount++;
+            if (GeneratorState.Uppercase) activeCount++;
+            if (GeneratorState.Lowercase) activeCount++;
+            if (GeneratorState.Numbers) activeCount++;
+            if (GeneratorState.Symbols) activeCount++;
 
             return !isActive || activeCount > 1;
         }
@@ -115,56 +133,48 @@ namespace Password_Manager.Views
 
         private void LengthSlider_ValueChanged(object sender, RangeBaseValueChangedEventArgs e)
         {
-            if (PasswordText is null) return;
+            GeneratorState.Length = (int)e.NewValue;
 
             GeneratePassword();
         }
 
         private void UpperButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!CanToggle(_isUpperButtonActive)) return;
+            if (!CanToggle(GeneratorState.Uppercase)) return;
 
-            _isUpperButtonActive = !_isUpperButtonActive;
+            GeneratorState.Uppercase = !GeneratorState.Uppercase;
 
-            UpperImage.Source = new SvgImageSource(
-                new Uri(_isUpperButtonActive ? "ms-appx:///Assets/Icons/A-activo.svg" : "ms-appx:///Assets/Icons/A-inactivo.svg"));
-
+            UpdateCharacterIcons();
             GeneratePassword();
         }
 
         private void LowerButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!CanToggle(_isLowerButtonActive)) return;
-            
-            _isLowerButtonActive = !_isLowerButtonActive;
+            if (!CanToggle(GeneratorState.Lowercase)) return;
 
-            LowerImage.Source = new SvgImageSource(
-                new Uri(_isLowerButtonActive ? "ms-appx:///Assets/Icons/a-min-activo.svg" : "ms-appx:///Assets/Icons/a-min-inactivo.svg"));
+            GeneratorState.Lowercase = !GeneratorState.Lowercase;
 
+            UpdateCharacterIcons();
             GeneratePassword();
         }
 
         private void NumberButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!CanToggle(_isNumberButtonActive)) return;
-            
-            _isNumberButtonActive = !_isNumberButtonActive;
+            if (!CanToggle(GeneratorState.Numbers)) return;
 
-            NumberImage.Source = new SvgImageSource(
-                new Uri(_isNumberButtonActive ? "ms-appx:///Assets/Icons/1-activo.svg" : "ms-appx:///Assets/Icons/1-inactivo.svg"));
+            GeneratorState.Numbers = !GeneratorState.Numbers;
 
+            UpdateCharacterIcons();
             GeneratePassword();
         }
 
         private void SymbolButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!CanToggle(_isSymbolButtonActive)) return;
-            
-            _isSymbolButtonActive = !_isSymbolButtonActive;
+            if (!CanToggle(GeneratorState.Symbols)) return;
 
-            SymbolImage.Source = new SvgImageSource(
-                new Uri(_isSymbolButtonActive ? "ms-appx:///Assets/Icons/simbolo-activo.svg" : "ms-appx:///Assets/Icons/simbolo-inactivo.svg"));
+            GeneratorState.Symbols = !GeneratorState.Symbols;
 
+            UpdateCharacterIcons();
             GeneratePassword();
         }
     }

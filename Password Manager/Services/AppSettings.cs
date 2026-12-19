@@ -12,5 +12,17 @@
 
         // Volumen de los sonidos de la app, de 0 a 100.
         public int SoundVolume { get; set; } = 40;
+
+        // Preferencias del generador de contraseñas: con esto arranca el Generador al abrir la app.
+        // Longitud de 6 a 50, igual que el deslizador del Generador.
+        public int GeneratorLength { get; set; } = 16;
+
+        public bool GeneratorUppercase { get; set; } = true;
+
+        public bool GeneratorLowercase { get; set; } = true;
+
+        public bool GeneratorNumbers { get; set; } = true;
+
+        public bool GeneratorSymbols { get; set; } = false;
     }
 }

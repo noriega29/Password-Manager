@@ -106,8 +106,7 @@
                     x:Name="LengthSlider"
                     Maximum="50"
                     Minimum="6"
-                    Value="16"
-                    ValueChanged="LengthSlider_ValueChanged" />
+                    Value="16" />
             </StackPanel>
 
             <!-- 4. Caracteres usados -->

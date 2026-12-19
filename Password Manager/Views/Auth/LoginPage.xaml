@@ -53,6 +53,7 @@
             <Grid>
                 <CheckBox
                     x:Name="RememberCheckBox"
+                    Style="{StaticResource CenteredCheckBoxStyle}"
                     HorizontalAlignment="Left"
                     Content="Recordarme" />
 

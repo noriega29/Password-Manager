@@ -8,11 +8,80 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <StackPanel
+        Margin="24"
+        HorizontalAlignment="Left"
+        Spacing="4">
+
+        <!-- Título -->
         <TextBlock
-            Margin="24"
+            Margin="0,0,0,20"
             FontSize="24"
             FontWeight="SemiBold"
             Text="Generador" />
-    </Grid>
+
+        <!-- Longitud -->
+        <TextBlock Text="Longitud del generador" />
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+
+            <Slider
+                x:Name="LengthSlider"
+                Grid.Column="0"
+                Width="260"
+                Maximum="50"
+                Minimum="6"
+                Value="16"
+                IsThumbToolTipEnabled="False"
+                VerticalAlignment="Center" />
+
+            <TextBlock
+                Grid.Column="1"
+                FontWeight="Bold"
+                Text="{x:Bind LengthSlider.Value, Mode=OneWay}"
+                VerticalAlignment="Center" />
+        </Grid>
+
+        <!-- Tipos de caracteres -->
+        <TextBlock
+            Margin="0,20,0,0"
+            Text="Caracteres" />
+
+        <StackPanel
+            Orientation="Horizontal"
+            Spacing="50">
+
+            <CheckBox
+                x:Name="UppercaseCheckBox"
+                Style="{StaticResource CenteredCheckBoxStyle}"
+                MinWidth="0"
+                Content="Mayúsculas"
+                IsChecked="True" />
+
+            <CheckBox
+                x:Name="LowercaseCheckBox"
+                Style="{StaticResource CenteredCheckBoxStyle}"
+                MinWidth="0"
+                Content="Minúsculas"
+                IsChecked="True" />
+
+            <CheckBox
+                x:Name="NumbersCheckBox"
+                Style="{StaticResource CenteredCheckBoxStyle}"
+                MinWidth="0"
+                Content="Números"
+                IsChecked="True" />
+
+            <CheckBox
+                x:Name="SymbolsCheckBox"
+                Style="{StaticResource CenteredCheckBoxStyle}"
+                MinWidth="0"
+                Content="Símbolos"
+                IsChecked="False" />
+        </StackPanel>
+    </StackPanel>
 </Page>
