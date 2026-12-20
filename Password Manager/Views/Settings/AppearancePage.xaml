@@ -8,11 +8,23 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <StackPanel
+        Margin="24"
+        HorizontalAlignment="Left"
+        Spacing="4">
+
+        <!-- Título -->
         <TextBlock
-            Margin="24"
+            Margin="0,0,0,20"
             FontSize="24"
             FontWeight="SemiBold"
             Text="Apariencia" />
-    </Grid>
+
+        <TextBlock Text="Tema de la aplicación" />
+
+        <!-- Opciones -->
+        <ComboBox
+            x:Name="ThemeComboBox"
+            Width="260" />
+    </StackPanel>
 </Page>
