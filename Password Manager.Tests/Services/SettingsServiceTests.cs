@@ -135,6 +135,37 @@ namespace Password_Manager.Tests.Services
         }
 
         [TestMethod]
+        public void Load_WithoutFile_ThemeIsTheSystemOne()
+        {
+            AppSettings settings = SettingsService.Load();
+
+            Assert.AreEqual("system", settings.ThemeId);
+        }
+
+        [TestMethod]
+        public void Save_ThenLoad_KeepsTheTheme()
+        {
+            SettingsService.Save(new AppSettings { ThemeId = "dark" });
+
+            AppSettings loaded = SettingsService.Load();
+
+            Assert.AreEqual("dark", loaded.ThemeId);
+        }
+
+        [TestMethod]
+        public void Load_WithOldFileWithoutTheme_UsesTheSystemTheme()
+        {
+            // Un settings.json de antes de existir los temas.
+            Directory.CreateDirectory(_tempDirectory);
+            File.WriteAllText(AppPaths.SettingsPath, "{ \"SoundVolume\": 55 }");
+
+            AppSettings settings = SettingsService.Load();
+
+            Assert.AreEqual(55, settings.SoundVolume);
+            Assert.AreEqual("system", settings.ThemeId);
+        }
+
+        [TestMethod]
         public void Save_Twice_KeepsTheLastValueAndLeavesNoTemporaryFile()
         {
             SettingsService.Save(new AppSettings { RememberedUsername = "primero" });

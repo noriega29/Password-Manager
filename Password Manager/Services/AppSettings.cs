@@ -24,5 +24,9 @@
         public bool GeneratorNumbers { get; set; } = true;
 
         public bool GeneratorSymbols { get; set; } = false;
+
+        // Identificador del tema de la app: "system", "light", "dark"...
+        // Es texto y no una lista fija: así se pueden agregar temas sin romper los archivos ya guardados.
+        public string ThemeId { get; set; } = "system";
     }
 }

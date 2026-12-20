@@ -1,6 +1,7 @@
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Password_Manager.Services;
 using Windows.Graphics;
 using WinRT.Interop;
 
@@ -19,6 +20,9 @@ namespace Password_Manager
         public MainWindow()
         {
             InitializeComponent();
+
+            // El tema se aplica antes de que la ventana se muestre, para que no haya parpadeo.
+            ThemeService.Initialize((FrameworkElement)Content, SettingsService.Load().ThemeId);
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
