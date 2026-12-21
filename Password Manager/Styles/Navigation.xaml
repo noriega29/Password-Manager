@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Grosor del borde entre el menú y el contenido: 0 = sin línea -->
+    <Thickness x:Key="NavigationViewContentGridBorderThickness">0</Thickness>
+    <Thickness x:Key="TopNavigationViewContentGridBorderThickness">0</Thickness>
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Light">
+            <!-- Fondos -->
+            <StaticResource x:Key="NavigationViewTopPaneBackground" ResourceKey="PrimaryBackgroundBrush" />
+            <StaticResource x:Key="NavigationViewExpandedPaneBackground" ResourceKey="SecondaryBackgroundBrush" />
+            <StaticResource x:Key="NavigationViewContentBackground" ResourceKey="TertiaryBackgroundBrush" />
+
+            <!-- Texto del menú lateral -->
+            <StaticResource x:Key="NavigationViewItemForeground" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundPressed" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelected" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelectedPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelectedPressed" ResourceKey="PrimaryTextBrush" />
+
+            <!-- Texto del menú superior -->
+            <StaticResource x:Key="TopNavigationViewItemForeground" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundPressed" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelected" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelectedPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelectedPressed" ResourceKey="PrimaryTextBrush" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <!-- Fondos -->
+            <StaticResource x:Key="NavigationViewTopPaneBackground" ResourceKey="PrimaryBackgroundBrush" />
+            <StaticResource x:Key="NavigationViewExpandedPaneBackground" ResourceKey="SecondaryBackgroundBrush" />
+            <StaticResource x:Key="NavigationViewContentBackground" ResourceKey="TertiaryBackgroundBrush" />
+
+            <!-- Texto del menú lateral -->
+            <StaticResource x:Key="NavigationViewItemForeground" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundPressed" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelected" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelectedPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="NavigationViewItemForegroundSelectedPressed" ResourceKey="PrimaryTextBrush" />
+
+            <!-- Texto del menú superior -->
+            <StaticResource x:Key="TopNavigationViewItemForeground" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundPressed" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelected" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelectedPointerOver" ResourceKey="PrimaryTextBrush" />
+            <StaticResource x:Key="TopNavigationViewItemForegroundSelectedPressed" ResourceKey="PrimaryTextBrush" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

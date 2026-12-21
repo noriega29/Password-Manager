@@ -1,5 +1,7 @@
-﻿using Microsoft.UI.Dispatching;
+﻿using Microsoft.UI;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 using Password_Manager.Services;
 using Windows.UI.ViewManagement;
 
@@ -37,6 +39,9 @@ public static class ThemeService
 
         // Pone la base clara u oscura en todo lo que hay dentro de la ventana.
         _root.RequestedTheme = theme.Base == ThemeBase.Dark ? ElementTheme.Dark : ElementTheme.Light;
+
+        // Y les pone al tema sus propios colores.
+        ApplyColors(theme);
     }
 
     // Windows no dice "estoy en oscuro" directamente: se mira si su color de texto es claro.
@@ -46,6 +51,28 @@ public static class ThemeService
         var foreground = SystemSettings.GetColorValue(UIColorType.Foreground);
 
         return (5 * foreground.G) + (2 * foreground.R) + foreground.B > 8 * 128;
+    }
+
+    // Cambia el color de los cuatro pinceles de Colors.xaml. Como todo lo que los usa
+    // comparte el mismo pincel, la app entera cambia al instante.
+    private static void ApplyColors(AppTheme theme)
+    {
+        SetBrushColor("PrimaryBackgroundBrush", theme.PrimaryBackground);
+        SetBrushColor("SecondaryBackgroundBrush", theme.SecondaryBackground);
+        SetBrushColor("TertiaryBackgroundBrush", theme.TertiaryBackground);
+        SetBrushColor("PrimaryTextBrush", theme.Text);
+    }
+
+    private static void SetBrushColor(string resourceKey, string hex)
+    {
+        var brush = (SolidColorBrush)Application.Current.Resources[resourceKey];
+
+        // "#RRGGBB": los pares de letras son rojo, verde y azul en hexadecimal.
+        byte red = Convert.ToByte(hex.Substring(1, 2), 16);
+        byte green = Convert.ToByte(hex.Substring(3, 2), 16);
+        byte blue = Convert.ToByte(hex.Substring(5, 2), 16);
+
+        brush.Color = ColorHelper.FromArgb(255, red, green, blue);
     }
 
     // Windows avisa desde un hilo de segundo plano, y solo el hilo de la interfaz

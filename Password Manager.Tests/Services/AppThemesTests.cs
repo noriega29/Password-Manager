@@ -44,6 +44,14 @@ public class AppThemesTests
     }
 
     [TestMethod]
+    public void Midnight_IsADarkTheme()
+    {
+        // Sus colores son oscuros: si la base fuera clara, los controles de Windows saldrían claros.
+        Assert.AreEqual(ThemeBase.Dark, AppThemes.Midnight.Base);
+        Assert.AreSame(AppThemes.Midnight, AppThemes.Find("midnight"));
+    }
+
+    [TestMethod]
     public void Find_WithKnownId_ReturnsTheTheme()
     {
         Assert.AreSame(AppThemes.Dark, AppThemes.Find("dark"));

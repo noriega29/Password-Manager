@@ -10,10 +10,10 @@ public static class AppThemes
         Id: "light",
         Name: "Claro",
         Base: ThemeBase.Light,
-        PrimaryBackground: "#F3F3F3",
-        SecondaryBackground: "#EEEEEE",
-        TertiaryBackground: "#FFFFFF",
-        Text: "#1A1A1A");
+        PrimaryBackground: "#e6e4ee",
+        SecondaryBackground: "#f1f0f5",
+        TertiaryBackground: "#ffffff",
+        Text: "#0f004d");
 
     public static readonly AppTheme Dark = new(
         Id: "dark",
@@ -22,11 +22,20 @@ public static class AppThemes
         PrimaryBackground: "#1C1C1C",
         SecondaryBackground: "#202020",
         TertiaryBackground: "#2B2B2B",
-        Text: "#FFFFFF");
+        Text: "#F9FAFA");
+
+    public static readonly AppTheme Midnight = new(
+        Id: "midnight",
+        Name: "Medianoche",
+        Base: ThemeBase.Dark,
+        PrimaryBackground: "#0F1924",
+        SecondaryBackground: "#171D25",
+        TertiaryBackground: "#182535",
+        Text: "#F9FAFA");
 
     // Los temas que el usuario puede elegir, en el orden en que saldrán en la lista.
     // Para agregar uno nuevo: declararlo arriba y sumarlo aquí.
-    public static readonly IReadOnlyList<AppTheme> All = new[] { Light, Dark };
+    public static readonly IReadOnlyList<AppTheme> All = new[] { Light, Dark, Midnight };
 
     public static AppTheme? Find(string? id)
     {

@@ -12,20 +12,25 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Border BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-            <TitleBar x:Name="AppTitleBar" Title="Password Manager">
-                <TitleBar.IconSource>
-                    <ImageIconSource ImageSource="Assets/AppIcon.ico" />
-                </TitleBar.IconSource>
-            </TitleBar>
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="Password Manager"
+            Background="{StaticResource PrimaryBackgroundBrush}">
 
-            <Frame x:Name="RootFrame" Grid.Row="1" />
-        </Grid>
-    </Border>
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
+            </TitleBar.IconSource>
+        </TitleBar>
+
+        <Frame
+            x:Name="RootFrame"
+            Grid.Row="1"
+            Foreground="{StaticResource PrimaryTextBrush}" />
+    </Grid>
 </Window>
