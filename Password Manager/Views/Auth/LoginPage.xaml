@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Password_Manager.Views.Controls"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
