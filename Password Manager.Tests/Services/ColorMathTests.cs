@@ -1,4 +1,4 @@
-﻿using Password_Manager.Services;
+﻿using Noriega.UI.Common;
 
 namespace Password_Manager.Tests.Services
 {

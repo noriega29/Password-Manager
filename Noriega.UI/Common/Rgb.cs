@@ -1,4 +1,4 @@
-﻿namespace Password_Manager.Services;
+﻿namespace Noriega.UI.Common;
 
 // Un color de tres canales (rojo, verde y azul), cada uno de 0 a 255.
 // No depende de WinUI para poder probarlo con pruebas automáticas.

@@ -1,4 +1,4 @@
-﻿namespace Password_Manager.Services;
+﻿namespace Noriega.UI.Common;
 
 // Cuentas con colores: mezclar, aclarar, oscurecer y medir contraste.
 public static class ColorMath
