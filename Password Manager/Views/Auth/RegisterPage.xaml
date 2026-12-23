@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Noriega.UI.Components.Inputs"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
@@ -60,12 +61,13 @@
                     Visibility="Collapsed" />
             </StackPanel>
 
-            <Button
+            <ui:Button
                 x:Name="CreateButton"
+                Variant="Solid"
+                Role="Primary"
                 HorizontalAlignment="Stretch"
                 Click="CreateButton_Click"
-                Content="Crear cuenta"
-                Style="{StaticResource AccentButtonStyle}"/>
+                Content="Crear cuenta" />
 
             <ProgressRing
                 x:Name="BusyRing"
@@ -82,7 +84,9 @@
                 HorizontalAlignment="Center"
                 Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
-            <Button
+            <ui:Button
+                Variant="Subtle"
+                Role="Success"
                 HorizontalAlignment="Stretch"
                 Click="GoToLoginButton_Click"
                 Content="Iniciar sesión" />

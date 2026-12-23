@@ -7,6 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Noriega.UI.Components.Inputs"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
@@ -34,12 +35,13 @@
                     Visibility="Collapsed" />
             </StackPanel>
 
-            <Button
+            <ui:Button
                 x:Name="LoginButton"
+                Variant="Solid"
+                Role="Success"
                 HorizontalAlignment="Stretch"
                 Click="LoginButton_Click"
-                Content="Iniciar sesión"
-                Style="{StaticResource AccentButtonStyle}" />
+                Content="Iniciar sesión" />
 
             <ProgressRing
                 x:Name="BusyRing"
@@ -57,9 +59,10 @@
                     HorizontalAlignment="Left"
                     Content="Recordarme" />
 
-                <HyperlinkButton
+                <ui:Button
                     x:Name="ForgotPasswordButton"
-                    Padding="0"
+                    Variant="Text"
+                    Role="Inverse"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Click="ForgotPasswordButton_Click"
@@ -73,8 +76,10 @@
                 HorizontalAlignment="Center"
                 Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
-            <Button
+            <ui:Button
                 x:Name="RegisterButton"
+                Variant="Subtle"
+                Role="Primary"
                 HorizontalAlignment="Stretch"
                 Click="RegisterButton_Click"
                 Content="Registrarme" />

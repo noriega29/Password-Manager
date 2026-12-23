@@ -6,6 +6,7 @@
     xmlns:local="using:Password_Manager.Views.Auth"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
@@ -36,12 +37,13 @@
                     Visibility="Collapsed" />
             </StackPanel>
 
-            <Button
+            <ui:Button
                 x:Name="RecoverButton"
+                Variant="Solid"
+                Role="Primary"
                 HorizontalAlignment="Stretch"
                 Click="RecoverButton_Click"
-                Content="Recuperar"
-                Style="{StaticResource AccentButtonStyle}" />
+                Content="Recuperar" />
 
             <ProgressRing
                 x:Name="BusyRing"
