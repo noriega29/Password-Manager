@@ -10,18 +10,18 @@ public static class AppThemes
         Id: "light",
         Name: "Claro",
         Base: ThemeBase.Light,
-        PrimaryBackground: "#e6e4ee",
-        SecondaryBackground: "#f1f0f5",
-        TertiaryBackground: "#ffffff",
-        Text: "#0f004d");
+        PrimaryBackground: "#F3F3F3",
+        SecondaryBackground: "#F3F3F3",
+        TertiaryBackground: "#FBFBFB",
+        Text: "#1B1B1B");
 
     public static readonly AppTheme Dark = new(
         Id: "dark",
         Name: "Oscuro",
         Base: ThemeBase.Dark,
-        PrimaryBackground: "#1C1C1C",
-        SecondaryBackground: "#202020",
-        TertiaryBackground: "#2B2B2B",
+        PrimaryBackground: "#0F0F11",
+        SecondaryBackground: "#0F0F11",
+        TertiaryBackground: "#18191b",
         Text: "#F9FAFA");
 
     public static readonly AppTheme Midnight = new(
