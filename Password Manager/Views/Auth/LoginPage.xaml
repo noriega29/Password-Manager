@@ -7,7 +7,6 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:controls="using:Password_Manager.Views.Controls"
-    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
@@ -79,9 +78,6 @@
                 HorizontalAlignment="Stretch"
                 Click="RegisterButton_Click"
                 Content="Registrarme" />
-
-            <ui:Button Variant="Outline" Role="Accent" Content="Por defecto" />
-            <ui:Button Variant="Subtle" Role="Success" CornerRadius="14" Content="Redondeado" />
         </StackPanel>
     </Grid>
 </Page>
