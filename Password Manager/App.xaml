@@ -10,7 +10,7 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 
                 <!-- Other merged dictionaries here -->
-                <ResourceDictionary Source="ms-appx:///Styles/Icons.xaml" />
+                <ResourceDictionary Source="ms-appx:///Noriega.UI/Icons/Icons.xaml" />
                 <ResourceDictionary Source="ms-appx:///Styles/Controls.xaml" />
                 <ResourceDictionary Source="ms-appx:///Styles/Colors.xaml" />
                 <ResourceDictionary Source="ms-appx:///Styles/Navigation.xaml" />

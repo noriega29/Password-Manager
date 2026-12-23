@@ -23,6 +23,12 @@
     <Page Update="Components\Buttons\Button.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Update="Components\Inputs\PasswordField.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Icons\Icons.xaml">
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
 
   <ItemGroup>
