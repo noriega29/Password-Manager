@@ -30,14 +30,14 @@
                     <PathIcon Data="{Binding Source={StaticResource VolumeUpIconData}}" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
-            
-            <NavigationViewItem Content="Cuenta" Tag="AccountPage">
+
+            <NavigationViewItem x:Name="AccountItem" Content="Cuenta" Tag="AccountPage">
                 <NavigationViewItem.Icon>
                     <PathIcon Data="{Binding Source={StaticResource PersonIconData}}" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem Content="Drive" Tag="DrivePage">
+            <NavigationViewItem x:Name="DriveItem" Content="Drive" Tag="DrivePage">
                 <NavigationViewItem.Icon>
                     <PathIcon Data="{Binding Source={StaticResource CloudIconData}}" />
                 </NavigationViewItem.Icon>
@@ -49,7 +49,7 @@
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
 
-            <NavigationViewItem Content="Seguridad" Tag="SecurityPage">
+            <NavigationViewItem x:Name="SecurityItem" Content="Seguridad" Tag="SecurityPage">
                 <NavigationViewItem.Icon>
                     <PathIcon Data="{Binding Source={StaticResource KeyIconData}}" />
                 </NavigationViewItem.Icon>

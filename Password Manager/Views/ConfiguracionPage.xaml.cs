@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Password_Manager.Services;
 using Password_Manager.Views.Settings;
 
 namespace Password_Manager.Views
@@ -10,8 +11,20 @@ namespace Password_Manager.Views
         {
             InitializeComponent();
 
+            UpdateSessionUi();
+
             // Seleccionar "Apariencia" por defecto al abrir la app
             SettingsNavView.SelectedItem = SettingsNavView.MenuItems[0];
+        }
+
+        // Cuenta, Drive y Seguridad solo se muestran si hay una sesión abierta.
+        private void UpdateSessionUi()
+        {
+            Visibility visibility = SessionService.IsLoggedIn ? Visibility.Visible : Visibility.Collapsed;
+
+            AccountItem.Visibility = visibility;
+            DriveItem.Visibility = visibility;
+            SecurityItem.Visibility = visibility;
         }
 
         private void SettingsNavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

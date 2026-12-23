@@ -6,12 +6,71 @@
     xmlns:local="using:Password_Manager.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     mc:Ignorable="d">
 
     <Grid>
+        <!--
         <TextBlock
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Text="Plataformas (pendiente de construir)." />
+            Text="Plataformas (pendiente de construir)." /> -->
+
+        <ScrollViewer HorizontalScrollBarVisibility="Auto">
+            <StackPanel
+                Padding="16"
+                HorizontalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="60">
+
+                <!-- Solid -->
+                <StackPanel Spacing="8">
+                    <ui:Button Variant="Solid" Role="Primary" Content="Primary" />
+                    <ui:Button Variant="Solid" Role="Accent" Content="Accent" />
+                    <ui:Button Variant="Solid" Role="Success" Content="Success" />
+                    <ui:Button Variant="Solid" Role="Danger" Content="Danger" />
+                    <ui:Button Variant="Solid" Role="Warning" Content="Warning" />
+                    <ui:Button Variant="Solid" Role="Info" Content="Info" />
+                    <ui:Button Variant="Solid" Role="Inverse" Content="Inverse" />
+                    <ui:Button Variant="Solid" Role="Secondary" Content="Secondary" />
+                </StackPanel>
+
+                <!-- Outline -->
+                <StackPanel Spacing="8">
+                    <ui:Button Variant="Outline" Role="Primary" Content="Primary" />
+                    <ui:Button Variant="Outline" Role="Accent" Content="Accent" />
+                    <ui:Button Variant="Outline" Role="Success" Content="Success" />
+                    <ui:Button Variant="Outline" Role="Danger" Content="Danger" />
+                    <ui:Button Variant="Outline" Role="Warning" Content="Warning" />
+                    <ui:Button Variant="Outline" Role="Info" Content="Info" />
+                    <ui:Button Variant="Outline" Role="Inverse" Content="Inverse" />
+                    <ui:Button Variant="Outline" Role="Secondary" Content="Secondary" />
+                </StackPanel>
+
+                <!-- Subtle -->
+                <StackPanel Spacing="8">
+                    <ui:Button Variant="Subtle" Role="Primary" Content="Primary" />
+                    <ui:Button Variant="Subtle" Role="Accent" Content="Accent" />
+                    <ui:Button Variant="Subtle" Role="Success" Content="Success" />
+                    <ui:Button Variant="Subtle" Role="Danger" Content="Danger" />
+                    <ui:Button Variant="Subtle" Role="Warning" Content="Warning" />
+                    <ui:Button Variant="Subtle" Role="Info" Content="Info" />
+                    <ui:Button Variant="Subtle" Role="Inverse" Content="Inverse" />
+                    <ui:Button Variant="Subtle" Role="Secondary" Content="Secondary" />
+                </StackPanel>
+
+                <!-- Text -->
+                <StackPanel Spacing="8">
+                    <ui:Button Variant="Text" Role="Primary" Content="Primary" />
+                    <ui:Button Variant="Text" Role="Accent" Content="Accent" />
+                    <ui:Button Variant="Text" Role="Success" Content="Success" />
+                    <ui:Button Variant="Text" Role="Danger" Content="Danger" />
+                    <ui:Button Variant="Text" Role="Warning" Content="Warning" />
+                    <ui:Button Variant="Text" Role="Info" Content="Info" />
+                    <ui:Button Variant="Text" Role="Inverse" Content="Inverse" />
+                    <ui:Button Variant="Text" Role="Secondary" Content="Secondary" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Page>
