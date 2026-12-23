@@ -28,6 +28,8 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
 
     public Button()
     {
+        DefaultStyleKey = typeof(Button); // usa el estilo de Themes/Generic.xaml
+
         // Un pincel para cada parte del botón en cada estado.
         foreach (string state in new[] { "", "PointerOver", "Pressed", "Disabled" })
         {
@@ -76,10 +78,10 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
         switch (Variant)
         {
             case Variant.Solid:
-                SetState("", solid, contrast, solid);
-                SetState("PointerOver", hover, contrast, hover);
-                SetState("Pressed", pressed, contrast, pressed);
-                SetState("Disabled", solid, contrast, solid, 166);
+                SetState("", solid, contrast, none);
+                SetState("PointerOver", hover, contrast, none);
+                SetState("Pressed", pressed, contrast, none);
+                SetState("Disabled", solid, contrast, none, 166);
                 break;
 
             case Variant.Outline:
