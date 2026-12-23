@@ -5,14 +5,14 @@ public static class RoleColors
 {
     public static Rgb Of(Role role) => role switch
     {
-        Role.Primary => Rgb.FromHex("#005FB8"),
-        Role.Accent => Rgb.FromHex("#6F42C1"),
-        Role.Success => Rgb.FromHex("#047857"),
-        Role.Danger => Rgb.FromHex("#C42B1C"),
-        Role.Warning => Rgb.FromHex("#FFC107"),
-        Role.Info => Rgb.FromHex("#0DCAF0"),
-        Role.Inverse => Rgb.FromHex("#F8F9FA"),
-        Role.Secondary => Rgb.FromHex("#5C636A"),
+        Role.Primary => Rgb.FromHex("#0087FE"),
+        Role.Accent => Rgb.FromHex("#7740FF"),
+        Role.Success => Rgb.FromHex("#00B15A"),
+        Role.Danger => Rgb.FromHex("#E62845"),
+        Role.Warning => Rgb.FromHex("#FFC900"),
+        Role.Info => Rgb.FromHex("#00B4F8"),
+        Role.Inverse => Rgb.FromHex("#F6F7F8"),
+        Role.Secondary => Rgb.FromHex("#5D666E"),
         _ => throw new ArgumentOutOfRangeException(nameof(role))
     };
 }

@@ -69,9 +69,11 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
         Rgb color = Role == Role.Inverse && !isDark ? DarkText : RoleColors.Of(Role);
 
         Color solid = ToColor(color, 255);
-        Color hover = ToColor(ColorMath.Darken(color, 0.08), 255);
-        Color pressed = ToColor(ColorMath.Darken(color, 0.15), 255);
-        Color contrast = ToColor(ColorMath.ReadableTextOn(color, White, DarkText), 255);
+        Color hover = ToColor(ColorMath.Darken(color, 0.15), 255);
+        Color pressed = ToColor(ColorMath.Darken(color, 0.25), 255);
+        // Igual que Bootstrap: letra oscura solo en Warning, Info e Inverse (en tema oscuro).
+        bool usesDarkText = Role is Role.Warning or Role.Info || (Role == Role.Inverse && isDark);
+        Color contrast = ToColor(usesDarkText ? DarkText : White, 255);
         Color roleText = ToColor(ReadableRoleColor(color, isDark), 255);
         Color none = ToColor(color, 0); // transparente
 
@@ -93,15 +95,15 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
 
             case Variant.Subtle:
                 SetState("", ToColor(color, 45), roleText, none);
-                SetState("PointerOver", ToColor(color, 70), roleText, none);
-                SetState("Pressed", ToColor(color, 90), roleText, none);
+                SetState("PointerOver", ToColor(color, 95), roleText, none);
+                SetState("Pressed", ToColor(color, 120), roleText, none);
                 SetState("Disabled", ToColor(color, 45), roleText, none, 166);
                 break;
 
             case Variant.Text:
                 SetState("", none, roleText, none);
-                SetState("PointerOver", ToColor(color, 45), roleText, none);
-                SetState("Pressed", ToColor(color, 70), roleText, none);
+                SetState("PointerOver", ToColor(color, 65), roleText, none);
+                SetState("Pressed", ToColor(color, 90), roleText, none);
                 SetState("Disabled", none, roleText, none, 166);
                 break;
         }
