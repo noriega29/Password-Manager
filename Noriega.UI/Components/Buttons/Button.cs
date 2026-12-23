@@ -7,6 +7,11 @@ namespace Noriega.UI.Components.Buttons;
 
 public partial class Button : Microsoft.UI.Xaml.Controls.Button
 {
+    private static readonly Rgb White = Rgb.FromHex("#FFFFFF");
+    private static readonly Rgb DarkText = Rgb.FromHex("#212529");
+
+    private readonly Dictionary<string, SolidColorBrush> _brushes = new();
+
     public static readonly DependencyProperty VariantProperty =
         DependencyProperty.Register(
             nameof(Variant),
@@ -23,6 +28,19 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
 
     public Button()
     {
+        // Un pincel para cada parte del botón en cada estado.
+        foreach (string state in new[] { "", "PointerOver", "Pressed", "Disabled" })
+        {
+            foreach (string part in new[] { "Background", "Foreground", "BorderBrush" })
+            {
+                string key = "Button" + part + state;
+                _brushes[key] = new SolidColorBrush();
+                Resources[key] = _brushes[key];
+            }
+        }
+
+        Loaded += (_, _) => UpdateColors();
+        ActualThemeChanged += (_, _) => UpdateColors();
         UpdateColors();
     }
 
@@ -43,29 +61,75 @@ public partial class Button : Microsoft.UI.Xaml.Controls.Button
 
     private void UpdateColors()
     {
-        // Las otras variantes las haremos después.
-        if (Variant != Variant.Solid)
+        bool isDark = ActualTheme == ElementTheme.Dark;
+
+        // Inverse contrasta con el fondo: claro en temas oscuros y oscuro en los claros.
+        Rgb color = Role == Role.Inverse && !isDark ? DarkText : RoleColors.Of(Role);
+
+        Color solid = ToColor(color, 255);
+        Color hover = ToColor(ColorMath.Darken(color, 0.08), 255);
+        Color pressed = ToColor(ColorMath.Darken(color, 0.15), 255);
+        Color contrast = ToColor(ColorMath.ReadableTextOn(color, White, DarkText), 255);
+        Color roleText = ToColor(ReadableRoleColor(color, isDark), 255);
+        Color none = ToColor(color, 0); // transparente
+
+        switch (Variant)
         {
-            return;
+            case Variant.Solid:
+                SetState("", solid, contrast, solid);
+                SetState("PointerOver", hover, contrast, hover);
+                SetState("Pressed", pressed, contrast, pressed);
+                SetState("Disabled", solid, contrast, solid, 166);
+                break;
+
+            case Variant.Outline:
+                SetState("", none, roleText, solid);
+                SetState("PointerOver", solid, contrast, solid);
+                SetState("Pressed", pressed, contrast, pressed);
+                SetState("Disabled", none, roleText, solid, 166);
+                break;
+
+            case Variant.Subtle:
+                SetState("", ToColor(color, 45), roleText, none);
+                SetState("PointerOver", ToColor(color, 70), roleText, none);
+                SetState("Pressed", ToColor(color, 90), roleText, none);
+                SetState("Disabled", ToColor(color, 45), roleText, none, 166);
+                break;
+
+            case Variant.Text:
+                SetState("", none, roleText, none);
+                SetState("PointerOver", ToColor(color, 45), roleText, none);
+                SetState("Pressed", ToColor(color, 70), roleText, none);
+                SetState("Disabled", none, roleText, none, 166);
+                break;
+        }
+    }
+
+    // El color del rol usado como letra: se aclara u oscurece si no se leería sobre el fondo.
+    private static Rgb ReadableRoleColor(Rgb color, bool isDark)
+    {
+        bool isDarkColor = ColorMath.Luminance(color) < 0.4;
+
+        if (isDark)
+        {
+            return isDarkColor ? ColorMath.Lighten(color, 0.4) : color;
         }
 
-        Rgb background = RoleColors.Of(Role);
-        Rgb text = ColorMath.ReadableTextOn(background, Rgb.FromHex("#FFFFFF"), Rgb.FromHex("#212529"));
-
-        SetStateColors("", background, text, 255);
-        SetStateColors("PointerOver", ColorMath.Darken(background, 0.08), text, 255);
-        SetStateColors("Pressed", ColorMath.Darken(background, 0.15), text, 255);
-        SetStateColors("Disabled", background, text, 166); // 65 % de opacidad
+        return isDarkColor ? color : ColorMath.Darken(color, 0.45);
     }
 
-    // El botón de Windows busca sus colores por estos nombres. Aquí los cambiamos solo para este botón.
-    private void SetStateColors(string state, Rgb background, Rgb text, byte alpha)
+    // Un fondo null significa transparente. 166 de alpha equivale a 65 % de opacidad.
+    // opacity 166 equivale al 65 %, para el botón desactivado.
+    private void SetState(string state, Color background, Color text, Color border, byte opacity = 255)
     {
-        Resources["ButtonBackground" + state] = CreateBrush(background, alpha);
-        Resources["ButtonBorderBrush" + state] = CreateBrush(background, alpha);
-        Resources["ButtonForeground" + state] = CreateBrush(text, alpha);
+        _brushes["ButtonBackground" + state].Color = Fade(background, opacity);
+        _brushes["ButtonForeground" + state].Color = Fade(text, opacity);
+        _brushes["ButtonBorderBrush" + state].Color = Fade(border, opacity);
     }
 
-    private static SolidColorBrush CreateBrush(Rgb color, byte alpha)
-        => new(Color.FromArgb(alpha, color.R, color.G, color.B));
+    private static Color Fade(Color color, byte opacity)
+        => Color.FromArgb((byte)(color.A * opacity / 255), color.R, color.G, color.B);
+
+    private static Color ToColor(Rgb color, byte alpha)
+        => Color.FromArgb(alpha, color.R, color.G, color.B);
 }

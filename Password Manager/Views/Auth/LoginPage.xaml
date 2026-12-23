@@ -79,6 +79,10 @@
                 HorizontalAlignment="Stretch"
                 Click="RegisterButton_Click"
                 Content="Registrarme" />
+
+            <ui:Button Variant="Subtle" Role="Success" Content="Subtle" />
+            <ui:Button Variant="Text" Role="Danger" Content="Text" />
+            <ui:Button Variant="Subtle" Role="Inverse" Content="Inverse" />
         </StackPanel>
     </Grid>
 </Page>
