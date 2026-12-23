@@ -5,9 +5,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:Password_Manager"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="Password Manager"
     mc:Ignorable="d">
+    
     <Window.SystemBackdrop>
         <MicaBackdrop />
     </Window.SystemBackdrop>
@@ -18,6 +20,11 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
         <TitleBar
             x:Name="AppTitleBar"
             Title="Password Manager"
@@ -26,11 +33,38 @@
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="Assets/AppIcon.ico" />
             </TitleBar.IconSource>
+
+            <TitleBar.Resources>
+                <!-- Altura de la barra cuando no tiene contenido propio (por defecto 32). -->
+                <x:Double x:Key="TitleBarCompactHeight">40</x:Double>
+            </TitleBar.Resources>
         </TitleBar>
+
+        <StackPanel
+            Grid.Column="1" Orientation="Horizontal" Spacing="4" Padding="4,4,6,4"
+            Background="{StaticResource PrimaryBackgroundBrush}">
+            
+            <!-- Minimizar -->
+            <ui:Button
+                Variant="Text" Role="Inverse"
+                Width="30" Height="30" Padding="0" CornerRadius="4" Click="MinimizeButton_Click">
+                
+                <PathIcon Data="{Binding Source={StaticResource DashLgIconData}}" />
+            </ui:Button>
+
+            <!-- Cerrar -->
+            <ui:Button
+                Variant="Text" Role="Danger"
+                Width="30" Height="30" Padding="0" CornerRadius="4" Click="CloseButton_Click">
+                
+                <FontIcon Glyph="&#xE8BB;" FontSize="10" />
+            </ui:Button>
+        </StackPanel>
 
         <Frame
             x:Name="RootFrame"
             Grid.Row="1"
+            Grid.ColumnSpan="2"
             Foreground="{StaticResource PrimaryTextBrush}" />
     </Grid>
 </Window>
