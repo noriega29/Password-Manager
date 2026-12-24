@@ -7,6 +7,7 @@ using Noriega.UI.Components.Navigation;
 using Password_Manager.Data;
 using Password_Manager.Views;
 using Password_Manager.Services;
+using Password_Manager.Features.Generator;
 
 namespace Password_Manager
 {
