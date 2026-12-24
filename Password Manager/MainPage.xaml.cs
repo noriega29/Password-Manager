@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Noriega.UI.Components.Navigation;
 using Password_Manager.Data;
+using Password_Manager.Features.Appearance;
 using Password_Manager.Features.Generator;
 using Password_Manager.Features.Vault;
 using Password_Manager.Features.Auth;
@@ -104,11 +105,26 @@ namespace Password_Manager
             NotificationBar.IsOpen = false;
         }
 
+        // Aplica los ajustes que correspondan: los del usuario o, sin sesión, los locales.
+        private void ApplyPreferences()
+        {
+            AppSettings settings = PreferencesService.Load();
+
+            ThemeService.Apply(settings.ThemeId);
+            ThemeService.ApplyAccent(settings.AccentId);
+            SoundService.Apply(settings);
+            GeneratorState.Apply(settings);
+        }
+
         // El aviso puede llegar desde un hilo de segundo plano (el inicio de sesión se ejecuta allí),
         // y solo el hilo de la interfaz puede tocar la pantalla.
         private void OnSessionChanged()
         {
-            DispatcherQueue.TryEnqueue(UpdateSessionUi);
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                ApplyPreferences();
+                UpdateSessionUi();
+            });
         }
 
         // Muestra "Bienvenido" y la opción de cerrar sesión solo si hay una sesión abierta.

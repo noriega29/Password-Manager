@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Noriega.UI.Common;
 using Password_Manager.Common;
+using Password_Manager.Features.Settings;
 using Windows.UI.ViewManagement;
 
 namespace Password_Manager.Features.Appearance;
@@ -20,11 +21,11 @@ public sealed partial class AppearancePage : Page
 
         // Primero se elige la opción y recién después se escucha la lista:
         // así poner la opción inicial no cuenta como un cambio del usuario.
-        SelectSavedTheme(SettingsService.Load().ThemeId);
+        SelectSavedTheme(PreferencesService.Load().ThemeId);
         ThemeComboBox.SelectionChanged += ThemeComboBox_SelectionChanged;
 
         FillAccentList();
-        UpdateAccentSelection(SettingsService.Load().AccentId);
+        UpdateAccentSelection(PreferencesService.Load().AccentId);
     }
 
     // "Usar configuración del sistema" primero y luego cada tema de la lista.
@@ -66,11 +67,11 @@ public sealed partial class AppearancePage : Page
         ThemeService.Apply(themeId);
 
         // Se guarda solo el tema, partiendo del archivo tal como está ahora.
-        AppSettings current = SettingsService.Load();
+        AppSettings current = PreferencesService.Load();
         current.ThemeId = themeId;
 
         // Los ajustes son una comodidad: si no se pueden guardar, la app sigue igual.
-        SettingsService.Save(current);
+        PreferencesService.Save(current);
     }
 
     // Crea un botón redondo por cada color.
@@ -139,9 +140,9 @@ public sealed partial class AppearancePage : Page
         ThemeService.ApplyAccent(accentId);
         UpdateAccentSelection(accentId);
 
-        AppSettings current = SettingsService.Load();
+        AppSettings current = PreferencesService.Load();
         current.AccentId = accentId;
-        SettingsService.Save(current);
+        PreferencesService.Save(current);
     }
 
     // Muestra el anillo solo en el color elegido y escribe su nombre.

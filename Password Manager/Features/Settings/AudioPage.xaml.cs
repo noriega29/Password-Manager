@@ -3,12 +3,16 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Password_Manager.Common;
+using Password_Manager.Features.Auth;
 
 namespace Password_Manager.Features.Settings;
 
 public sealed partial class AudioPage : Page
 {
     private readonly AppSettings _settings;
+
+    // De quién son los ajustes que muestra esta pantalla (null = sin sesión).
+    private readonly int? _ownerId = SessionService.CurrentUserId;
 
     // Cuánto se espera sin cambios en el deslizador antes de guardar y reproducir la muestra.
     private static readonly TimeSpan SaveDelay = TimeSpan.FromMilliseconds(400);
@@ -19,7 +23,7 @@ public sealed partial class AudioPage : Page
     {
         InitializeComponent();
 
-        _settings = SettingsService.Load();
+        _settings = PreferencesService.Load();
 
         _saveTimer = DispatcherQueue.CreateTimer();
         _saveTimer.Interval = SaveDelay;
@@ -107,12 +111,15 @@ public sealed partial class AudioPage : Page
     // Guarda solo los dos ajustes de sonido, partiendo del archivo tal como está ahora.
     private void SaveSoundSettings()
     {
-        AppSettings current = SettingsService.Load();
+        // Si la sesión cambió, este guardado ya no corresponde: se descarta.
+        if (_ownerId != SessionService.CurrentUserId) return;
+
+        AppSettings current = PreferencesService.Load();
 
         current.SoundsMuted = _settings.SoundsMuted;
         current.SoundVolume = _settings.SoundVolume;
 
         // Los ajustes son una comodidad: si no se pueden guardar, la app sigue igual.
-        SettingsService.Save(current);
+        PreferencesService.Save(current);
     }
 }
