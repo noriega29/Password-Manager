@@ -22,18 +22,6 @@
             Orientation="Horizontal"
             Spacing="10">
 
-            <Button
-                x:Name="BackButton"
-                VerticalAlignment="Center"
-                Background="Transparent"
-                BorderThickness="0"
-                Click="BackButton_Click"
-                ToolTipService.ToolTip="Volver"
-                Visibility="Collapsed">
-
-                <PathIcon Data="{Binding Source={StaticResource ArrowLeftIconData}}" />
-            </Button>
-
             <TextBlock
                 x:Name="TitleText"
                 VerticalAlignment="Center"

@@ -39,6 +39,9 @@ public sealed partial class MainWindow : Window
             presenter.IsMaximizable = false;
         }
 
+        // Cuando cambie la navegación, se muestra u oculta la flecha.
+        BackNavigationService.Changed += UpdateBackButton;
+
         // Navigate the root frame to the main page on startup.
         RootFrame.Navigate(typeof(MainPage));
     }
@@ -55,5 +58,17 @@ public sealed partial class MainWindow : Window
     private void CloseButton_Click(object sender, RoutedEventArgs e)
     {
         Close();
+    }
+
+    private void UpdateBackButton()
+    {
+        BackButton.Visibility = BackNavigationService.CanGoBack
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+    }
+
+    private void BackButton_Click(object sender, RoutedEventArgs e)
+    {
+        BackNavigationService.GoBack();
     }
 }

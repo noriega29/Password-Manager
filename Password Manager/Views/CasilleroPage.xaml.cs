@@ -30,6 +30,10 @@ namespace Password_Manager.Views
             // dejaría una página "fantasma" escuchando y reaccionando.
             Loaded += (_, _) => SessionService.SessionChanged += OnSessionChanged;
             Unloaded += (_, _) => SessionService.SessionChanged -= OnSessionChanged;
+
+            // Casillero se anuncia al abrirse y se retira al cerrarse.
+            Loaded += (_, _) => BackNavigationService.Register(CasilleroFrame);
+            Unloaded += (_, _) => BackNavigationService.Unregister(CasilleroFrame);
         }
 
         // El aviso puede llegar desde un hilo de segundo plano (el inicio de sesión se ejecuta allí),
@@ -61,23 +65,8 @@ namespace Password_Manager.Views
         {
             TitleText.Text = Titles.GetValueOrDefault(page, string.Empty);
 
-            // La flecha solo aparece si hay una página anterior a la que volver.
-            bool canGoBack = CasilleroFrame.CanGoBack;
-
-            BackButton.Visibility = canGoBack ? Visibility.Visible : Visibility.Collapsed;
-
-            // Con flecha, el encabezado queda más cerca del borde; sin flecha, se le da más aire al título.
-            HeaderPanel.Margin = canGoBack
-                ? new Thickness(10, 14, 10, 14)
-                : new Thickness(24, 14, 24, 14);
-        }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (CasilleroFrame.CanGoBack)
-            {
-                CasilleroFrame.GoBack();
-            }
+            // La barra de título decide si muestra la flecha.
+            BackNavigationService.Refresh();
         }
     }
 }

@@ -27,17 +27,35 @@
 
         <TitleBar
             x:Name="AppTitleBar"
-            Title="Password Manager"
             Background="{StaticResource PrimaryBackgroundBrush}">
 
-            <TitleBar.IconSource>
-                <ImageIconSource ImageSource="Assets/AppIcon.ico" />
-            </TitleBar.IconSource>
-
             <TitleBar.Resources>
-                <!-- Altura de la barra cuando no tiene contenido propio (por defecto 32). -->
-                <x:Double x:Key="TitleBarCompactHeight">40</x:Double>
+                <!-- Altura de la barra cuando tiene contenido propio (por defecto 48). -->
+                <x:Double x:Key="TitleBarExpandedHeight">40</x:Double>
             </TitleBar.Resources>
+
+            <TitleBar.LeftHeader>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="14,0,0,0">
+
+                    <!-- Icono de la app -->
+                    <Image Source="Assets/AppIcon.ico" Width="16" Height="16" />
+
+                    <!-- Flecha atrás -->
+                    <ui:Button
+                        Variant="Text" Role="Inverse"
+                        Width="30" Height="30" Padding="0" CornerRadius="6"
+                        x:Name="BackButton" Click="BackButton_Click" Visibility="Collapsed">
+
+                        <Viewbox Width="22" Height="22">
+                            <PathIcon Data="{Binding Source={StaticResource ArrowLeftShortIconData}}" />
+                        </Viewbox>
+                    </ui:Button>
+
+                    <!-- Nombre de la app -->
+                    <TextBlock Text="Password Manager" VerticalAlignment="Center"
+                        Style="{StaticResource CaptionTextBlockStyle}" />
+                </StackPanel>
+            </TitleBar.LeftHeader>
         </TitleBar>
 
         <StackPanel
@@ -47,17 +65,21 @@
             <!-- Minimizar -->
             <ui:Button
                 Variant="Text" Role="Inverse"
-                Width="30" Height="30" Padding="0" CornerRadius="4" Click="MinimizeButton_Click">
-                
-                <PathIcon Data="{Binding Source={StaticResource DashLgIconData}}" />
+                Width="30" Height="30" Padding="0" CornerRadius="6" Click="MinimizeButton_Click">
+
+                <Viewbox Width="22" Height="22">
+                    <PathIcon Data="{Binding Source={StaticResource DashIconData}}" />
+                </Viewbox>
             </ui:Button>
 
             <!-- Cerrar -->
             <ui:Button
                 Variant="Text" Role="Danger"
-                Width="30" Height="30" Padding="0" CornerRadius="4" Click="CloseButton_Click">
-                
-                <FontIcon Glyph="&#xE8BB;" FontSize="10" />
+                Width="30" Height="30" Padding="0" CornerRadius="6" Click="CloseButton_Click">
+
+                <Viewbox Width="22" Height="22">
+                    <PathIcon Data="{Binding Source={StaticResource XIconData}}" />
+                </Viewbox>
             </ui:Button>
         </StackPanel>
 
