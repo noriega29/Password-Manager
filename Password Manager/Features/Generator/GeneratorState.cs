@@ -1,5 +1,4 @@
 ﻿using Password_Manager.Common;
-using Password_Manager.Common;
 
 namespace Password_Manager.Features.Generator;
 
@@ -12,15 +11,15 @@ public static class GeneratorState
     public const int MinLength = 6;
     public const int MaxLength = 50;
 
-    public static int Length { get; set; } = 16;
+    public static int Length { get; set; } = DefaultSettings.GeneratorLength;
 
-    public static bool Uppercase { get; set; } = true;
+    public static bool Uppercase { get; set; } = DefaultSettings.GeneratorUppercase;
 
-    public static bool Lowercase { get; set; } = true;
+    public static bool Lowercase { get; set; } = DefaultSettings.GeneratorLowercase;
 
-    public static bool Numbers { get; set; } = true;
+    public static bool Numbers { get; set; } = DefaultSettings.GeneratorNumbers;
 
-    public static bool Symbols { get; set; } = false;
+    public static bool Symbols { get; set; } = DefaultSettings.GeneratorSymbols;
 
     // Copia las preferencias de los ajustes al estado actual.
     // Se llama al iniciar la app y cada vez que el usuario cambia algo en Configuración.
@@ -46,10 +45,10 @@ public static class GeneratorState
         else
         {
             // Sin ningún tipo activo no se puede generar nada: se vuelve a los de siempre.
-            Uppercase = true;
-            Lowercase = true;
-            Numbers = true;
-            Symbols = false;
+            Uppercase = DefaultSettings.GeneratorUppercase;
+            Lowercase = DefaultSettings.GeneratorLowercase;
+            Numbers = DefaultSettings.GeneratorNumbers;
+            Symbols = DefaultSettings.GeneratorSymbols;
         }
     }
 }

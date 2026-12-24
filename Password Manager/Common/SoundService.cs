@@ -15,7 +15,7 @@ public static class SoundService
     private static readonly Dictionary<SoundEffect, MediaPlayer> Players = new();
 
     private static bool _muted;
-    private static int _volume = 40;
+    private static int _volume = DefaultSettings.SoundVolume;
 
     // Recibe los ajustes (al iniciar la app y cada vez que el usuario los cambie).
     public static void Apply(AppSettings settings)
