@@ -5,9 +5,9 @@ using Password_Manager.Views.Settings;
 
 namespace Password_Manager.Views
 {
-    public sealed partial class ConfiguracionPage : Page
+    public sealed partial class SettingsPage : Page
     {
-        public ConfiguracionPage()
+        public SettingsPage()
         {
             InitializeComponent();
 

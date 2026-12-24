@@ -6,10 +6,10 @@ using Password_Manager.Views.Auth;
 
 namespace Password_Manager.Views
 {
-    public sealed partial class CasilleroPage : Page
+    public sealed partial class VaultPage : Page
     {
         // Título del encabezado según la página que se esté mostrando.
-        // Cada página nueva de Casillero agrega una línea aquí.
+        // Cada página nueva de Bóveda agrega una línea aquí.
         private static readonly Dictionary<Type, string> Titles = new()
         {
             [typeof(LoginPage)] = "Inicia sesión",
@@ -19,21 +19,21 @@ namespace Password_Manager.Views
             [typeof(PlatformsPage)] = "Plataformas"
         };
 
-        public CasilleroPage()
+        public VaultPage()
         {
             InitializeComponent();
 
             ShowPageForSession();
 
             // SessionChanged es un evento estático: vive tanto como la app.
-            // Hay que dejar de escucharlo al salir; si no, cada visita a Casillero
+            // Hay que dejar de escucharlo al salir; si no, cada visita a Bóveda
             // dejaría una página "fantasma" escuchando y reaccionando.
             Loaded += (_, _) => SessionService.SessionChanged += OnSessionChanged;
             Unloaded += (_, _) => SessionService.SessionChanged -= OnSessionChanged;
 
-            // Casillero se anuncia al abrirse y se retira al cerrarse.
-            Loaded += (_, _) => BackNavigationService.Register(CasilleroFrame);
-            Unloaded += (_, _) => BackNavigationService.Unregister(CasilleroFrame);
+            // Bóveda se anuncia al abrirse y se retira al cerrarse.
+            Loaded += (_, _) => BackNavigationService.Register(VaultFrame);
+            Unloaded += (_, _) => BackNavigationService.Unregister(VaultFrame);
         }
 
         // El aviso puede llegar desde un hilo de segundo plano (el inicio de sesión se ejecuta allí),
@@ -48,15 +48,15 @@ namespace Password_Manager.Views
         {
             Type page = SessionService.IsLoggedIn ? typeof(PlatformsPage) : typeof(LoginPage);
 
-            CasilleroFrame.Navigate(page);
+            VaultFrame.Navigate(page);
 
             // Sin historial: la flecha no debe llevar del interior de vuelta al registro.
-            CasilleroFrame.BackStack.Clear();
+            VaultFrame.BackStack.Clear();
 
             UpdateHeader(page);
         }
 
-        private void CasilleroFrame_Navigated(object sender, NavigationEventArgs e)
+        private void VaultFrame_Navigated(object sender, NavigationEventArgs e)
         {
             UpdateHeader(e.SourcePageType);
         }

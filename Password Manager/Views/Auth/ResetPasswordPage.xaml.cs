@@ -81,7 +81,7 @@ namespace Password_Manager.Views.Auth
                 // Si no confirma, no se guarda nada y la clave sigue en esta página.
                 if (!confirmed) return;
 
-                // Guarda las cerraduras nuevas y abre la sesión: CasilleroPage cambia a Plataformas.
+                // Guarda las cerraduras nuevas y abre la sesión: VaultPage cambia a Plataformas.
                 AuthService.ConfirmKeyChange(change);
 
                 NewPasswordBox.Password = string.Empty;

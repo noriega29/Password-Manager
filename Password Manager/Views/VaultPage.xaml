@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Page
-    x:Class="Password_Manager.Views.CasilleroPage"
+    x:Class="Password_Manager.Views.VaultPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Password_Manager.Views"
@@ -31,8 +31,8 @@
         
         <!-- Aquí cambian las páginas: Registro, Login, Recuperación... -->
         <Frame
-            x:Name="CasilleroFrame"
+            x:Name="VaultFrame"
             Grid.Row="1"
-            Navigated="CasilleroFrame_Navigated"/>
+            Navigated="VaultFrame_Navigated"/>
     </Grid>
 </Page>

@@ -17,9 +17,9 @@ namespace Password_Manager
         // Orden de las páginas en la barra, de izquierda a derecha.
         private static readonly Type[] PageOrder =
         [
-            typeof(GeneradorPage),
-            typeof(CasilleroPage),
-            typeof(ConfiguracionPage)
+            typeof(GeneratorPage),
+            typeof(VaultPage),
+            typeof(SettingsPage)
         ];
 
         public MainPage()
@@ -124,12 +124,12 @@ namespace Password_Manager
             LogoutSeparator.Visibility = visibility;
             LogoutItem.Visibility = visibility;
 
-            // Casillero muestra el candado abierto mientras haya una sesión.
+            // Bóveda muestra el candado abierto mientras haya una sesión.
             string lockIcon = isLoggedIn ? "UnlockIconData" : "LockIconData";
             string lockFillIcon = isLoggedIn ? "UnlockFillIconData" : "LockFillIconData";
 
-            NavigationIcon.SetNormal(CasilleroNavItem, (string)Application.Current.Resources[lockIcon]);
-            NavigationIcon.SetFilled(CasilleroNavItem, (string)Application.Current.Resources[lockFillIcon]);
+            NavigationIcon.SetNormal(VaultNavItem, (string)Application.Current.Resources[lockIcon]);
+            NavigationIcon.SetFilled(VaultNavItem, (string)Application.Current.Resources[lockFillIcon]);
         }
 
         // Navega con una animación que depende de la posición: si la página nueva está más a la
@@ -156,12 +156,12 @@ namespace Password_Manager
 
                 switch (tag)
                 {
-                    case "GeneradorPage":
-                        NavigateTo(typeof(GeneradorPage));
+                    case "GeneratorPage":
+                        NavigateTo(typeof(GeneratorPage));
                         break;
 
-                    case "CasilleroPage":
-                        NavigateTo(typeof(CasilleroPage));
+                    case "VaultPage":
+                        NavigateTo(typeof(VaultPage));
                         break;
                 }
             }
@@ -173,9 +173,9 @@ namespace Password_Manager
             Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase.ShowAttachedFlyout((FrameworkElement)sender);
         }
 
-        private void AbrirConfiguracion_Click(object sender, RoutedEventArgs e)
+        private void OpenSettings_Click(object sender, RoutedEventArgs e)
         {
-            NavigateTo(typeof(ConfiguracionPage));
+            NavigateTo(typeof(SettingsPage));
 
             // Permitir la selección solo mientras se marca Configuración
             SettingsNavItem.SelectsOnInvoked = true;
@@ -187,9 +187,9 @@ namespace Password_Manager
         {
             AuthService.Logout();
 
-            // Siempre se vuelve a Casillero, que sin sesión muestra el inicio de sesión.
-            // Si ya estaba en Casillero no cambia de pestaña: CasilleroPage se entera sola.
-            NavView.SelectedItem = CasilleroNavItem;
+            // Siempre se vuelve a Bóveda, que sin sesión muestra el inicio de sesión.
+            // Si ya estaba en Bóveda no cambia de pestaña: VaultPage se entera sola.
+            NavView.SelectedItem = VaultNavItem;
 
             NotificationService.Show("Sesión cerrada.", InfoBarSeverity.Success);
         }

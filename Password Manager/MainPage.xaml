@@ -20,12 +20,12 @@
         <NavigationView.MenuItems>
 
             <NavigationViewItem
-                Content="Generador" Tag="GeneradorPage" FontWeight="SemiBold"
+                Content="Generador" Tag="GeneratorPage" FontWeight="SemiBold"
                 nav:NavigationIcon.Normal="{StaticResource ShieldLockIconData}"
                 nav:NavigationIcon.Filled="{StaticResource ShieldLockFillIconData}" />
 
             <NavigationViewItem
-                x:Name="CasilleroNavItem" Content="Casillero" Tag="CasilleroPage" FontWeight="SemiBold"
+                x:Name="VaultNavItem" Content="Bóveda" Tag="VaultPage" FontWeight="SemiBold"
                 nav:NavigationIcon.Normal="{StaticResource LockIconData}"
                 nav:NavigationIcon.Filled="{StaticResource LockFillIconData}"/>
 
@@ -60,7 +60,7 @@
                 <!-- Menú desplegable flotante -->
                 <FlyoutBase.AttachedFlyout>
                     <MenuFlyout Placement="BottomEdgeAlignedRight">
-                        <MenuFlyoutItem Click="AbrirConfiguracion_Click" Text="Configuración">
+                        <MenuFlyoutItem Click="OpenSettings_Click" Text="Configuración">
                             <MenuFlyoutItem.Icon>
                                 <PathIcon Data="{Binding Source={StaticResource SettingsIconData}}" />
                             </MenuFlyoutItem.Icon>

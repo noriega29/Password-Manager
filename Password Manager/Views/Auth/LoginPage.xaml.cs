@@ -47,7 +47,7 @@ namespace Password_Manager.Views.Auth
                     return;
                 }
 
-                // La sesión ya está abierta: CasilleroPage lo nota y cambia de página.
+                // La sesión ya está abierta: VaultPage lo nota y cambia de página.
                 // Se recuerda (o se olvida) el usuario según la casilla.
                 SaveRememberedUsername(remember);
 

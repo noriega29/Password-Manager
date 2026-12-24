@@ -9,12 +9,12 @@ using Password_Manager.Services;
 
 namespace Password_Manager.Views
 {
-    public sealed partial class GeneradorPage : Page
+    public sealed partial class GeneratorPage : Page
     {
         private readonly PasswordGenerator _generator = new();
         private int _copyCount;
 
-        public GeneradorPage()
+        public GeneratorPage()
         {
             InitializeComponent();
 
