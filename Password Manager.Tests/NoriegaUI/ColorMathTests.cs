@@ -1,6 +1,6 @@
 ﻿using Noriega.UI.Common;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.NoriegaUI
 {
     [TestClass]
     public class ColorMathTests

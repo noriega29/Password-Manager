@@ -1,6 +1,6 @@
 ﻿using Password_Manager.Features.Auth;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Features.Auth
 {
     [TestClass]
     [DoNotParallelize]

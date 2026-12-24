@@ -3,7 +3,7 @@ using Password_Manager.Data;
 using Password_Manager.Common;
 using Password_Manager.Features.Auth;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Common
 {
     // Base para las pruebas que usan la base de datos.
     // Cada prueba trabaja con una base nueva en una carpeta temporal,

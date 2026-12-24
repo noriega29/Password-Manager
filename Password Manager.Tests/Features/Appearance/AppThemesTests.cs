@@ -2,7 +2,7 @@
 using Password_Manager.Features.Appearance;
 using System.Text.RegularExpressions;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Features.Appearance
 {
     [TestClass]
     public class AppThemesTests

@@ -1,6 +1,6 @@
 ﻿using Password_Manager.Common;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Common
 {
     // Estas pruebas cambian AppPaths.DataDirectory, que es estático (compartido por todo el programa):
     // si dos corrieran a la vez, se pisarían la carpeta entre sí.

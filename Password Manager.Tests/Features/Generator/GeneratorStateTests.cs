@@ -1,7 +1,7 @@
 ﻿using Password_Manager.Common;
 using Password_Manager.Features.Generator;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Features.Generator
 {
     // GeneratorState es estático (compartido por todo el programa): estas pruebas no pueden
     // correr a la vez que otras que también lo usen, o se pisarían los valores.

@@ -2,8 +2,9 @@
 using Password_Manager.Data.Entities;
 using Password_Manager.Security;
 using Password_Manager.Features.Auth;
+using Password_Manager.Tests.Common;
 
-namespace Password_Manager.Tests.Services
+namespace Password_Manager.Tests.Features.Auth
 {
     [TestClass]
     [DoNotParallelize]
