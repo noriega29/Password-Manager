@@ -42,7 +42,7 @@ public sealed partial class MainWindow : Window
         // Cuando cambie la navegación, se muestra u oculta la flecha.
         BackNavigationService.Changed += UpdateBackButton;
 
-        // Navigate the root frame to the main page on startup.
+        // Al iniciar, el marco principal muestra la página principal.
         RootFrame.Navigate(typeof(MainPage));
     }
 
