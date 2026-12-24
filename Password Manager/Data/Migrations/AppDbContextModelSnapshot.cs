@@ -63,6 +63,54 @@ namespace Password_Manager.Data.Migrations
 
                     b.ToTable("Users");
                 });
+
+            modelBuilder.Entity("Password_Manager.Data.Entities.UserSettings", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("AccentId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("GeneratorLength")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("GeneratorLowercase")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("GeneratorNumbers")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("GeneratorSymbols")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("GeneratorUppercase")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SoundVolume")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("SoundsMuted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ThemeId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserSettings");
+                });
+
+            modelBuilder.Entity("Password_Manager.Data.Entities.UserSettings", b =>
+                {
+                    b.HasOne("Password_Manager.Data.Entities.User", null)
+                        .WithOne()
+                        .HasForeignKey("Password_Manager.Data.Entities.UserSettings", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }

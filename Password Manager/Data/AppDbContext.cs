@@ -2,13 +2,13 @@
 using Microsoft.EntityFrameworkCore;
 using Password_Manager.Common;
 using Password_Manager.Data.Entities;
-using Password_Manager.Common;
 
 namespace Password_Manager.Data
 {
     public class AppDbContext : DbContext
     {
         public DbSet<User> Users => Set<User>();
+        public DbSet<UserSettings> UserSettings => Set<UserSettings>();
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -29,6 +29,17 @@ namespace Password_Manager.Data
 
                 // No puede haber dos usuarios con el mismo nombre
                 entity.HasIndex(u => u.Username).IsUnique();
+            });
+
+            modelBuilder.Entity<UserSettings>(entity =>
+            {
+                entity.HasKey(s => s.UserId);
+
+                // Relación uno a uno: al borrar la cuenta se borran sus ajustes.
+                entity.HasOne<User>()
+                    .WithOne()
+                    .HasForeignKey<UserSettings>(s => s.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }
