@@ -8,6 +8,7 @@ using Password_Manager.Data;
 using Password_Manager.Views;
 using Password_Manager.Services;
 using Password_Manager.Features.Generator;
+using Password_Manager.Features.Vault;
 
 namespace Password_Manager
 {
