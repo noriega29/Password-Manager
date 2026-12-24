@@ -5,11 +5,11 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
 using Noriega.UI.Components.Navigation;
 using Password_Manager.Data;
-using Password_Manager.Views;
 using Password_Manager.Services;
 using Password_Manager.Features.Generator;
 using Password_Manager.Features.Vault;
 using Password_Manager.Features.Auth;
+using Password_Manager.Features.Settings;
 
 namespace Password_Manager
 {
