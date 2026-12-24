@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:Password_Manager.Views"
+    xmlns:nav="using:Noriega.UI.Components.Navigation"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
@@ -19,41 +20,29 @@
 
         <NavigationView.MenuItems>
 
-            <NavigationViewItem Content="Apariencia" Tag="AppearancePage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource PaletteIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem Content="Apariencia" Tag="AppearancePage"
+                nav:NavigationIcon.Normal="{StaticResource PaletteIconData}"
+                nav:NavigationIcon.Filled="{StaticResource PaletteFillIconData}" />
 
-            <NavigationViewItem Content="Audio" Tag="AudioPage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource VolumeUpIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem Content="Audio" Tag="AudioPage"
+                nav:NavigationIcon.Normal="{StaticResource VolumeUpIconData}"
+                nav:NavigationIcon.Filled="{StaticResource VolumeUpFillIconData}" />
 
-            <NavigationViewItem x:Name="AccountItem" Content="Cuenta" Tag="AccountPage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource PersonIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem x:Name="AccountItem" Content="Cuenta" Tag="AccountPage"
+                nav:NavigationIcon.Normal="{StaticResource PersonIconData}"
+                nav:NavigationIcon.Filled="{StaticResource PersonFillIconData}" />
 
-            <NavigationViewItem x:Name="DriveItem" Content="Drive" Tag="DrivePage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource CloudIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem x:Name="DriveItem" Content="Drive" Tag="DrivePage"
+                nav:NavigationIcon.Normal="{StaticResource CloudIconData}"
+                nav:NavigationIcon.Filled="{StaticResource CloudFillIconData}" />
 
-            <NavigationViewItem Content="Generador" Tag="GeneratorSettingsPage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource ShieldLockIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem Content="Generador" Tag="GeneratorSettingsPage"
+                nav:NavigationIcon.Normal="{StaticResource ShieldLockIconData}"
+                nav:NavigationIcon.Filled="{StaticResource ShieldLockFillIconData}" />
 
-            <NavigationViewItem x:Name="SecurityItem" Content="Seguridad" Tag="SecurityPage">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource KeyIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem x:Name="SecurityItem" Content="Seguridad" Tag="SecurityPage"
+                nav:NavigationIcon.Normal="{StaticResource KeyIconData}"
+                nav:NavigationIcon.Filled="{StaticResource KeyFillIconData}" />
         </NavigationView.MenuItems>
         
         <Frame x:Name="SettingsFrame"/>

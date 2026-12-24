@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="using:Password_Manager"
+    xmlns:nav="using:Noriega.UI.Components.Navigation"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
@@ -18,19 +19,15 @@
         <!-- Pestañas de la izquierda -->
         <NavigationView.MenuItems>
 
-            <NavigationViewItem Content="Generador" Tag="GeneradorPage" FontWeight="SemiBold">
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource ShieldLockIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+            <NavigationViewItem
+                Content="Generador" Tag="GeneradorPage" FontWeight="SemiBold"
+                nav:NavigationIcon.Normal="{StaticResource ShieldLockIconData}"
+                nav:NavigationIcon.Filled="{StaticResource ShieldLockFillIconData}" />
 
             <NavigationViewItem
-                x:Name="CasilleroNavItem" Content="Casillero" Tag="CasilleroPage" FontWeight="SemiBold">
-                
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource LockIconData}}" />
-                </NavigationViewItem.Icon>
-            </NavigationViewItem>
+                x:Name="CasilleroNavItem" Content="Casillero" Tag="CasilleroPage" FontWeight="SemiBold"
+                nav:NavigationIcon.Normal="{StaticResource LockIconData}"
+                nav:NavigationIcon.Filled="{StaticResource LockFillIconData}"/>
 
         </NavigationView.MenuItems>
 
@@ -56,11 +53,9 @@
                 Content="Configuración"
                 FontWeight="SemiBold"
                 SelectsOnInvoked="False"
-                Tapped="SettingsNavItem_Tapped">
-
-                <NavigationViewItem.Icon>
-                    <PathIcon Data="{Binding Source={StaticResource SettingsIconData}}" />
-                </NavigationViewItem.Icon>
+                Tapped="SettingsNavItem_Tapped"
+                nav:NavigationIcon.Normal="{StaticResource SettingsIconData}"
+                nav:NavigationIcon.Filled="{StaticResource SettingsFillIconData}">
 
                 <!-- Menú desplegable flotante -->
                 <FlyoutBase.AttachedFlyout>

@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media.Animation;
+using Noriega.UI.Components.Navigation;
 using Password_Manager.Data;
 using Password_Manager.Views;
 using Password_Manager.Services;
@@ -122,6 +123,13 @@ namespace Password_Manager
             WelcomeItem.Visibility = visibility;
             LogoutSeparator.Visibility = visibility;
             LogoutItem.Visibility = visibility;
+
+            // Casillero muestra el candado abierto mientras haya una sesión.
+            string lockIcon = isLoggedIn ? "UnlockIconData" : "LockIconData";
+            string lockFillIcon = isLoggedIn ? "UnlockFillIconData" : "LockFillIconData";
+
+            NavigationIcon.SetNormal(CasilleroNavItem, (string)Application.Current.Resources[lockIcon]);
+            NavigationIcon.SetFilled(CasilleroNavItem, (string)Application.Current.Resources[lockFillIcon]);
         }
 
         // Navega con una animación que depende de la posición: si la página nueva está más a la
