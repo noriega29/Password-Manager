@@ -1,4 +1,5 @@
-﻿using Password_Manager.Services;
+﻿using Password_Manager.Common;
+using Password_Manager.Common;
 
 namespace Password_Manager.Features.Generator;
 

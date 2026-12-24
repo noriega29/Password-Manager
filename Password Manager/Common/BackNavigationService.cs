@@ -1,6 +1,6 @@
 ﻿using Microsoft.UI.Xaml.Controls;
 
-namespace Password_Manager.Services;
+namespace Password_Manager.Common;
 
 // Conecta la flecha de la barra de título con la sección que esté abierta.
 public static class BackNavigationService

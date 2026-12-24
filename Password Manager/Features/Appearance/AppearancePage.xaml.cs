@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
 using Noriega.UI.Common;
-using Password_Manager.Services;
+using Password_Manager.Common;
 using Windows.UI.ViewManagement;
 
 namespace Password_Manager.Features.Appearance;

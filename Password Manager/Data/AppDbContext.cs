@@ -1,7 +1,8 @@
 ﻿using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Password_Manager.Common;
 using Password_Manager.Data.Entities;
-using Password_Manager.Services;
+using Password_Manager.Common;
 
 namespace Password_Manager.Data
 {

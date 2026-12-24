@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
-using Password_Manager.Services;
+using Password_Manager.Common;
 
 namespace Password_Manager.Features.Generator;
 

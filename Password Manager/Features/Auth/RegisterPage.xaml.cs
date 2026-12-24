@@ -1,7 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Password_Manager.Common;
 using Password_Manager.Security;
-using Password_Manager.Services;
 
 namespace Password_Manager.Features.Auth;
 

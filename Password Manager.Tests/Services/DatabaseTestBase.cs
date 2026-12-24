@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.Sqlite;
 using Password_Manager.Data;
-using Password_Manager.Services;
+using Password_Manager.Common;
 using Password_Manager.Features.Auth;
 
 namespace Password_Manager.Tests.Services

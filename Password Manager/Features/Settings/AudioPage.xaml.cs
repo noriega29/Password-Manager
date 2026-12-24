@@ -2,7 +2,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
-using Password_Manager.Services;
+using Password_Manager.Common;
 
 namespace Password_Manager.Features.Settings;
 
