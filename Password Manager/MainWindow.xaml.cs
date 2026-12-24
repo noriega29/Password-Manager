@@ -13,8 +13,8 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
 
-        // El tema se aplica antes de que la ventana se muestre, para que no haya parpadeo.
-        ThemeService.Initialize((FrameworkElement)Content, SettingsService.Load().ThemeId);
+        AppSettings settings = SettingsService.Load();
+        ThemeService.Initialize((FrameworkElement)Content, settings.ThemeId, settings.AccentId);
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);

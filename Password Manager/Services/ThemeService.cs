@@ -2,6 +2,7 @@
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Noriega.UI.Common;
 using Password_Manager.Services;
 using Windows.UI.ViewManagement;
 
@@ -14,10 +15,11 @@ public static class ThemeService
     private static FrameworkElement? _root;
     private static DispatcherQueue? _dispatcher;
     private static string _themeId = AppThemes.SystemId;
+    private static string _accentId = AccentColors.SystemId;
 
     // Se llama una sola vez, al crear la ventana: recibe el elemento raíz de la ventana
     // y aplica enseguida el tema guardado, antes de que la ventana se vea.
-    public static void Initialize(FrameworkElement root, string themeId)
+    public static void Initialize(FrameworkElement root, string themeId, string accentId)
     {
         _root = root;
         _dispatcher = DispatcherQueue.GetForCurrentThread();
@@ -25,6 +27,7 @@ public static class ThemeService
         SystemSettings.ColorValuesChanged += SystemSettings_ColorValuesChanged;
 
         Apply(themeId);
+        ApplyAccent(accentId);
     }
 
     // Aplica un tema a toda la app. Si el identificador es "system", está vacío o ya no existe,
@@ -43,6 +46,118 @@ public static class ThemeService
         // Y les pone al tema sus propios colores.
         ApplyColors(theme);
     }
+
+    // Cambia el color de énfasis de los controles nativos.
+    public static void ApplyAccent(string accentId)
+    {
+        _accentId = accentId;
+
+        Rgb[] shades = GetShades(accentId);
+        ResourceDictionary resources = Application.Current.Resources;
+
+        // El orden coincide con el de GetShades: base, tres claros y tres oscuros.
+        string[] keys =
+        [
+            "SystemAccentColor",
+            "SystemAccentColorLight1", "SystemAccentColorLight2", "SystemAccentColorLight3",
+            "SystemAccentColorDark1", "SystemAccentColorDark2", "SystemAccentColorDark3"
+        ];
+
+        for (int i = 0; i < keys.Length; i++)
+        {
+            resources[keys[i]] = ToColor(shades[i]);
+        }
+
+        PaintAccentBrushes("Default", shades[2], shades[3]); // Tema oscuro.
+        PaintAccentBrushes("Light", shades[4], shades[5]);
+
+        RefreshControls();
+    }
+
+    private static Rgb[] GetShades(string accentId)
+    {
+        string? hex = AccentColors.Find(accentId).Hex;
+
+        // Sin código: se le piden a Windows sus propios tonos.
+        if (hex is null)
+        {
+            return
+            [
+                SystemShade(UIColorType.Accent),
+                SystemShade(UIColorType.AccentLight1), SystemShade(UIColorType.AccentLight2),
+                SystemShade(UIColorType.AccentLight3), SystemShade(UIColorType.AccentDark1),
+                SystemShade(UIColorType.AccentDark2), SystemShade(UIColorType.AccentDark3)
+            ];
+        }
+
+        Rgb accent = Rgb.FromHex(hex);
+
+        return
+        [
+            accent,
+            ColorMath.Lighten(accent, 0.15), ColorMath.Lighten(accent, 0.30),
+            ColorMath.Lighten(accent, 0.45), ColorMath.Darken(accent, 0.15),
+            ColorMath.Darken(accent, 0.30), ColorMath.Darken(accent, 0.45)
+        ];
+    }
+
+    private static Rgb SystemShade(UIColorType type)
+    {
+        Windows.UI.Color color = SystemSettings.GetColorValue(type);
+        return new Rgb(color.R, color.G, color.B);
+    }
+
+    private static void PaintAccentBrushes(string themeKey, Rgb fill, Rgb text)
+    {
+        foreach (string key in new[] { "AccentFillColorDefaultBrush",
+            "AccentFillColorSecondaryBrush", "AccentFillColorTertiaryBrush",
+            "TextControlElevationBorderFocusedBrush" })
+        {
+            PaintBrush(Application.Current.Resources, themeKey, key, ToColor(fill));
+        }
+
+        PaintBrush(Application.Current.Resources, themeKey,
+            "AccentTextFillColorPrimaryBrush", ToColor(text));
+    }
+
+    // Busca el pincel en ese tema, también dentro de los diccionarios combinados.
+    private static void PaintBrush(
+    ResourceDictionary dictionary, string themeKey, string key, Windows.UI.Color color)
+    {
+        if (dictionary.ThemeDictionaries.TryGetValue(themeKey, out object? theme)
+            && theme is ResourceDictionary colors
+            && colors.TryGetValue(key, out object? value))
+        {
+            if (value is SolidColorBrush solid)
+            {
+                solid.Color = color;
+            }
+            else if (value is LinearGradientBrush gradient)
+            {
+                // El primer punto del degradado es el del color de énfasis.
+                gradient.GradientStops[0].Color = color;
+            }
+        }
+
+        foreach (ResourceDictionary merged in dictionary.MergedDictionaries)
+        {
+            PaintBrush(merged, themeKey, key, color);
+        }
+    }
+
+    // Cambiar de base y volver obliga a los controles a leer los colores de nuevo.
+    private static void RefreshControls()
+    {
+        if (_root is null) return;
+
+        ElementTheme current = _root.RequestedTheme;
+
+        _root.RequestedTheme = current == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
+        _root.RequestedTheme = current;
+    }
+
+    private static Windows.UI.Color ToColor(Rgb color)
+        => ColorHelper.FromArgb(255, color.R, color.G, color.B);
 
     // Windows no dice "estoy en oscuro" directamente: se mira si su color de texto es claro.
     // En un tema oscuro, el texto de Windows es claro (casi blanco).
@@ -81,6 +196,10 @@ public static class ThemeService
     // si es uno elegido (Claro, Oscuro...) queda igual.
     private static void SystemSettings_ColorValuesChanged(UISettings sender, object args)
     {
-        _dispatcher?.TryEnqueue(() => Apply(_themeId));
+        _dispatcher?.TryEnqueue(() =>
+        {
+            Apply(_themeId);
+            ApplyAccent(_accentId);
+        });
     }
 }

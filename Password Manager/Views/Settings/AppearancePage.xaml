@@ -26,5 +26,15 @@
         <ComboBox
             x:Name="ThemeComboBox"
             Width="260" />
+
+        <!-- Color de énfasis: título a la izquierda y nombre elegido a la derecha -->
+        <Grid Width="320" Margin="0,20,0,0" HorizontalAlignment="Left">
+            <TextBlock Text="Color de énfasis" />
+            <TextBlock x:Name="AccentNameText" HorizontalAlignment="Right" Opacity="0.6" />
+        </Grid>
+        <TextBlock Text="Selección, foco y controles" FontSize="12" Opacity="0.6" />
+
+        <!-- Los círculos se crean desde el código -->
+        <StackPanel x:Name="AccentPanel" Orientation="Horizontal" Spacing="4" Margin="0,8,0,0" />
     </StackPanel>
 </Page>
