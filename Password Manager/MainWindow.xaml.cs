@@ -2,6 +2,7 @@ using Microsoft.UI;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Password_Manager.Services;
+using Password_Manager.Features.Appearance;
 using Windows.Graphics;
 using WinRT.Interop;
 

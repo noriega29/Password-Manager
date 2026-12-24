@@ -1,4 +1,6 @@
-﻿namespace Password_Manager.Services
+﻿using Password_Manager.Features.Appearance;
+
+namespace Password_Manager.Services
 {
     // Ajustes que se guardan en settings.json y valen aunque no haya una sesión abierta.
     // Cada ajuste nuevo es una propiedad más.

@@ -1,4 +1,4 @@
-﻿using Password_Manager.Services;
+﻿namespace Password_Manager.Features.Appearance;
 
 public static class AppThemes
 {

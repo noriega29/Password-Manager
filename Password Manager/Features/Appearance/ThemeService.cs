@@ -3,8 +3,9 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Noriega.UI.Common;
-using Password_Manager.Services;
 using Windows.UI.ViewManagement;
+
+namespace Password_Manager.Features.Appearance;
 
 public static class ThemeService
 {

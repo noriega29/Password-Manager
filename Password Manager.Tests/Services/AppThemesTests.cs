@@ -1,4 +1,5 @@
 ﻿using Password_Manager.Services;
+using Password_Manager.Features.Appearance;
 using System.Text.RegularExpressions;
 
 namespace Password_Manager.Tests.Services
