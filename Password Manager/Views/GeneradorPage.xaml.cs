@@ -63,20 +63,19 @@ namespace Password_Manager.Views
             SecurityProgressBar.Foreground = new SolidColorBrush(color);
         }
 
-        // Pone los cuatro íconos de caracteres según lo que hay activo en GeneratorState.
+        // Muestra el ícono de color o el gris según lo que esté activo.
         private void UpdateCharacterIcons()
         {
-            UpperImage.Source = CharacterIcon("A", GeneratorState.Uppercase);
-            LowerImage.Source = CharacterIcon("a-min", GeneratorState.Lowercase);
-            NumberImage.Source = CharacterIcon("1", GeneratorState.Numbers);
-            SymbolImage.Source = CharacterIcon("simbolo", GeneratorState.Symbols);
+            ShowState(UpperOn, UpperOff, GeneratorState.Uppercase);
+            ShowState(LowerOn, LowerOff, GeneratorState.Lowercase);
+            ShowState(NumberOn, NumberOff, GeneratorState.Numbers);
+            ShowState(SymbolOn, SymbolOff, GeneratorState.Symbols);
         }
 
-        private static SvgImageSource CharacterIcon(string name, bool active)
+        private static void ShowState(PathIcon on, PathIcon off, bool active)
         {
-            string state = active ? "activo" : "inactivo";
-
-            return new SvgImageSource(new Uri($"ms-appx:///Assets/Icons/{name}-{state}.svg"));
+            on.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+            off.Visibility = active ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private bool CanToggle(bool isActive)

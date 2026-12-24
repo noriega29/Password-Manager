@@ -131,11 +131,18 @@
                         BorderThickness="0"
                         Click="UpperButton_Click"
                         ToolTipService.ToolTip="Incluir mayúsculas (A-Z)">
-                        <Image
-                            x:Name="UpperImage"
-                            Width="60"
-                            Height="60"
-                            Source="/Assets/Icons/A-activo.svg" />
+
+                        <Viewbox Width="60" Height="60">
+                            <Grid>
+                                <PathIcon
+                                    x:Name="UpperOn" Data="{Binding Source={StaticResource ABadgeIconData}}"
+                                    Foreground="{ThemeResource AccentFillColorDefaultBrush}" />
+                                
+                                <PathIcon
+                                    x:Name="UpperOff" Data="{Binding Source={StaticResource ABadgeIconData}}"
+                                    Foreground="#8A8F98" />
+                            </Grid>
+                        </Viewbox>
                     </Button>
 
                     <!-- Botón Minúsculas (a) -->
@@ -148,11 +155,18 @@
                         BorderThickness="0"
                         Click="LowerButton_Click"
                         ToolTipService.ToolTip="Incluir minúsculas (a-z)">
-                        <Image
-                            x:Name="LowerImage"
-                            Width="60"
-                            Height="60"
-                            Source="ms-appx:///Assets/Icons/a-min-activo.svg" />
+
+                        <Viewbox Width="60" Height="60">
+                            <Grid>
+                                <PathIcon
+                                    x:Name="LowerOn" Data="{Binding Source={StaticResource AMinBadgeIconData}}"
+                                    Foreground="{ThemeResource AccentFillColorDefaultBrush}" />
+
+                                <PathIcon
+                                    x:Name="LowerOff" Data="{Binding Source={StaticResource AMinBadgeIconData}}"
+                                    Foreground="#8A8F98" />
+                            </Grid>
+                        </Viewbox>
                     </Button>
 
                     <!-- Botón Números (1) -->
@@ -165,11 +179,18 @@
                         BorderThickness="0"
                         Click="NumberButton_Click"
                         ToolTipService.ToolTip="Incluir números (0-9)">
-                        <Image
-                            x:Name="NumberImage"
-                            Width="60"
-                            Height="60"
-                            Source="ms-appx:///Assets/Icons/1-activo.svg" />
+
+                        <Viewbox Width="60" Height="60">
+                            <Grid>
+                                <PathIcon
+                                    x:Name="NumberOn" Data="{Binding Source={StaticResource NumberBadgeIconData}}"
+                                    Foreground="{ThemeResource AccentFillColorDefaultBrush}" />
+
+                                <PathIcon
+                                    x:Name="NumberOff" Data="{Binding Source={StaticResource NumberBadgeIconData}}"
+                                    Foreground="#8A8F98" />
+                            </Grid>
+                        </Viewbox>
                     </Button>
 
                     <!-- Botón Símbolos (&) -->
@@ -182,11 +203,18 @@
                         BorderThickness="0"
                         Click="SymbolButton_Click"
                         ToolTipService.ToolTip="Incluir símbolos (!@#$%)">
-                        <Image
-                            x:Name="SymbolImage"
-                            Width="60"
-                            Height="60"
-                            Source="ms-appx:///Assets/Icons/simbolo-inactivo.svg" />
+
+                        <Viewbox Width="60" Height="60">
+                            <Grid>
+                                <PathIcon
+                                    x:Name="SymbolOn" Data="{Binding Source={StaticResource SymbolBadgeIconData}}"
+                                    Foreground="{ThemeResource AccentFillColorDefaultBrush}" />
+
+                                <PathIcon
+                                    x:Name="SymbolOff" Data="{Binding Source={StaticResource SymbolBadgeIconData}}"
+                                    Foreground="#8A8F98" />
+                            </Grid>
+                        </Viewbox>
                     </Button>
                 </Grid>
             </StackPanel>
