@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Password_Manager.Features.Generator;
+﻿namespace Password_Manager.Features.Generator;
 
 public enum StrengthLevel
 {
