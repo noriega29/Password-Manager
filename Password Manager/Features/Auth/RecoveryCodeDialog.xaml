@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ContentDialog
-    x:Class="Password_Manager.Views.Dialogs.RecoveryCodeDialog"
+    x:Class="Password_Manager.Features.Auth.RecoveryCodeDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Title="Guarda tu código de recuperación"

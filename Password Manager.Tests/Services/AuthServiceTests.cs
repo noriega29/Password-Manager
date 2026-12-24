@@ -1,7 +1,7 @@
 ﻿using Password_Manager.Data;
 using Password_Manager.Data.Entities;
 using Password_Manager.Security;
-using Password_Manager.Services;
+using Password_Manager.Features.Auth;
 
 namespace Password_Manager.Tests.Services
 {
