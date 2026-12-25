@@ -1,4 +1,5 @@
 ﻿using System.Security.Cryptography;
+using System.Text;
 
 namespace Password_Manager.Security
 {
@@ -47,6 +48,37 @@ namespace Password_Manager.Security
             aes.Decrypt(nonce, ciphertext, tag, plaintext);
 
             return plaintext;
+        }
+
+        // Cifra un texto: primero lo convierte a bytes.
+        public static byte[] EncryptText(string text, byte[] key)
+        {
+            byte[] plaintext = Encoding.UTF8.GetBytes(text);
+
+            try
+            {
+                return Encrypt(plaintext, key);
+            }
+            finally
+            {
+                // Borra la copia sin cifrar de la memoria.
+                CryptographicOperations.ZeroMemory(plaintext);
+            }
+        }
+
+        // El camino inverso: descifra y vuelve a formar el texto.
+        public static string DecryptText(byte[] payload, byte[] key)
+        {
+            byte[] plaintext = Decrypt(payload, key);
+
+            try
+            {
+                return Encoding.UTF8.GetString(plaintext);
+            }
+            finally
+            {
+                CryptographicOperations.ZeroMemory(plaintext);
+            }
         }
     }
 }

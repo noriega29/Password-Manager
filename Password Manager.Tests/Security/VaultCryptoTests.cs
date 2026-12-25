@@ -113,5 +113,15 @@ namespace Password_Manager.Tests.Security
             Assert.AreEqual(KeyDerivation.KeySize, first.Length);
             CollectionAssert.AreNotEqual(first, second);
         }
+
+        [TestMethod]
+        public void DecryptText_ReturnsTheOriginalText()
+        {
+            byte[] key = VaultCrypto.GenerateDataKey();
+
+            byte[] encrypted = VaultCrypto.EncryptText("Contraseña ñ 123", key);
+
+            Assert.AreEqual("Contraseña ñ 123", VaultCrypto.DecryptText(encrypted, key));
+        }
     }
 }

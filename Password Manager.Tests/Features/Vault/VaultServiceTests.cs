@@ -1,0 +1,54 @@
+﻿using Password_Manager.Data;
+using Password_Manager.Data.Entities;
+using Password_Manager.Features.Auth;
+using Password_Manager.Features.Vault;
+using Password_Manager.Security;
+using Password_Manager.Tests.Common;
+
+namespace Password_Manager.Tests.Features.Vault
+{
+    [TestClass]
+    [DoNotParallelize]
+    public class VaultServiceTests : DatabaseTestBase
+    {
+        [TestMethod]
+        public void FindOrCreatePlatform_SameName_DoesNotDuplicate()
+        {
+            byte[] key = VaultCrypto.GenerateDataKey();
+            using AppDbContext db = new AppDbContext();
+
+            // La plataforma necesita un dueño que exista.
+            User user = new User { Username = "prueba" };
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            Platform first = VaultService.FindOrCreatePlatform(db, user.Id, "Router de casa", key);
+            Platform second = VaultService.FindOrCreatePlatform(db, user.Id, "router de CASA", key);
+
+            Assert.AreEqual(first.Id, second.Id);
+            Assert.AreEqual(1, db.Platforms.Count());
+        }
+
+        [TestMethod]
+        public void AddEntry_SameSite_SharesThePlatform()
+        {
+            using AppDbContext db = new AppDbContext();
+            User user = new User { Username = "prueba" };
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            byte[] key = VaultCrypto.GenerateDataKey();
+            SessionService.Start(user.Id, user.Username, key);
+
+            Assert.IsTrue(VaultService.AddEntry("matt", "clave1", "https://www.youtube.com/watch?v=1", null));
+            Assert.IsTrue(VaultService.AddEntry("matt", "clave2", "youtube.com", "  "));
+
+            Assert.AreEqual(1, db.Platforms.Count());
+            Assert.AreEqual(2, db.PasswordEntries.Count());
+
+            PasswordEntry entry = db.PasswordEntries.OrderBy(e => e.Id).First();
+            Assert.AreEqual("clave1", VaultCrypto.DecryptText(entry.Password, key));
+            Assert.IsNull(entry.Note);
+        }
+    }
+}
