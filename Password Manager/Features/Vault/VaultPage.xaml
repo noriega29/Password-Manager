@@ -9,30 +9,7 @@
     mc:Ignorable="d">
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-
-        <!-- Fila de arriba: flecha de volver + título -->
-        <StackPanel
-            x:Name="HeaderPanel"
-            Grid.Row="0"
-            Margin="24,14"
-            Orientation="Horizontal"
-            Spacing="10">
-
-            <TextBlock
-                x:Name="TitleText"
-                VerticalAlignment="Center"
-                FontSize="28"
-                FontWeight="SemiBold" />
-        </StackPanel>
-        
         <!-- Aquí cambian las páginas: Registro, Login, Recuperación... -->
-        <Frame
-            x:Name="VaultFrame"
-            Grid.Row="1"
-            Navigated="VaultFrame_Navigated"/>
+        <Frame x:Name="VaultFrame" Navigated="VaultFrame_Navigated" />
     </Grid>
 </Page>

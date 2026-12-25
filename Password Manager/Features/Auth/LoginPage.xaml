@@ -16,6 +16,8 @@
             VerticalAlignment="Center"
             Spacing="16">
 
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="Inicia sesión" />
+
             <TextBox
                 x:Name="UsernameBox"
                 Header="Nombre de usuario"

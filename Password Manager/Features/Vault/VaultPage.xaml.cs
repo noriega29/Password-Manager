@@ -7,17 +7,6 @@ namespace Password_Manager.Features.Vault;
 
 public sealed partial class VaultPage : Page
 {
-    // Título del encabezado según la página que se esté mostrando.
-    // Cada página nueva de Bóveda agrega una línea aquí.
-    private static readonly Dictionary<Type, string> Titles = new()
-    {
-        [typeof(LoginPage)] = "Inicia sesión",
-        [typeof(RegisterPage)] = "Crear cuenta",
-        [typeof(RecoverPage)] = "¿Olvidaste tu contraseña?",
-        [typeof(ResetPasswordPage)] = "Crear nueva contraseña",
-        [typeof(PlatformsPage)] = "Plataformas"
-    };
-
     public VaultPage()
     {
         InitializeComponent();
@@ -52,18 +41,11 @@ public sealed partial class VaultPage : Page
         // Sin historial: la flecha no debe llevar del interior de vuelta al registro.
         VaultFrame.BackStack.Clear();
 
-        UpdateHeader(page);
+        BackNavigationService.Refresh();
     }
 
     private void VaultFrame_Navigated(object sender, NavigationEventArgs e)
     {
-        UpdateHeader(e.SourcePageType);
-    }
-
-    private void UpdateHeader(Type page)
-    {
-        TitleText.Text = Titles.GetValueOrDefault(page, string.Empty);
-
         // La barra de título decide si muestra la flecha.
         BackNavigationService.Refresh();
     }

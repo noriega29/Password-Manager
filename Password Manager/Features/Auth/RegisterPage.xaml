@@ -16,6 +16,8 @@
             VerticalAlignment="Center"
             Spacing="16">
 
+            <TextBlock Style="{StaticResource PageTitleStyle}" Text="Crear cuenta" />
+
             <!-- Nombre de usuario -->
             <StackPanel Spacing="4">
                 <TextBox
