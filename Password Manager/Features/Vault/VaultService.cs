@@ -51,6 +51,23 @@ public static class VaultService
         }
     }
 
+    // Plataformas del usuario actual, en orden alfabético.
+    public static List<PlatformSummary> GetPlatforms()
+    {
+        byte[] key = SessionService.GetDataKey();
+        int userId = SessionService.CurrentUserId!.Value;
+
+        using AppDbContext db = new AppDbContext();
+
+        return db.Platforms
+            .Where(p => p.UserId == userId)
+            .Select(p => new { p.Id, p.Name, Count = db.PasswordEntries.Count(e => e.PlatformId == p.Id) })
+            .AsEnumerable()
+            .Select(p => new PlatformSummary(p.Id, VaultCrypto.DecryptText(p.Name, key), p.Count))
+            .OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+    }
+
     // Devuelve la plataforma del usuario con ese nombre; si no existe, la crea.
     public static Platform FindOrCreatePlatform(AppDbContext db, int userId, string name, byte[] key)
     {

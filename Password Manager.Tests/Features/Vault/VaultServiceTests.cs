@@ -50,5 +50,27 @@ namespace Password_Manager.Tests.Features.Vault
             Assert.AreEqual("clave1", VaultCrypto.DecryptText(entry.Password, key));
             Assert.IsNull(entry.Note);
         }
+
+        [TestMethod]
+        public void GetPlatforms_ReturnsSortedNamesWithCounts()
+        {
+            using AppDbContext db = new AppDbContext();
+            User user = new User { Username = "prueba" };
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            SessionService.Start(user.Id, user.Username, VaultCrypto.GenerateDataKey());
+
+            VaultService.AddEntry("matt", "clave1", "youtube.com", null);
+            VaultService.AddEntry("otro", "clave2", "www.youtube.com", null);
+            VaultService.AddEntry("matt", "clave3", "Netflix", null);
+
+            List<PlatformSummary> platforms = VaultService.GetPlatforms();
+
+            Assert.AreEqual(2, platforms.Count);
+            Assert.AreEqual("Netflix", platforms[0].Name);
+            Assert.AreEqual("youtube.com", platforms[1].Name);
+            Assert.AreEqual("2 contraseñas", platforms[1].CountText);
+        }
     }
 }
