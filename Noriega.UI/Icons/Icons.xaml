@@ -165,6 +165,12 @@
         M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4
     </x:String>
 
+    <!-- Plus Lg -->
+    <x:String x:Key="PlusLgIconData">
+        M0 0h0 M16 16h0
+        M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2
+    </x:String>
+
     <!-- Settings -->
     <x:String x:Key="SettingsIconData">
         M0 0h0 M16 16h0

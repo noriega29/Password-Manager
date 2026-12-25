@@ -28,12 +28,19 @@ public sealed partial class PasswordField : UserControl
 
     public string Header
     {
-        get => HeaderText.Text;
+        get => HeaderRun.Text;
         set
         {
-            HeaderText.Text = value;
+            HeaderRun.Text = value;
             HeaderText.Visibility = string.IsNullOrEmpty(value) ? Visibility.Collapsed : Visibility.Visible;
         }
+    }
+
+    // Muestra un asterisco rojo junto al encabezado.
+    public bool IsRequired
+    {
+        get => RequiredRun.Text.Length > 0;
+        set => RequiredRun.Text = value ? "*" : string.Empty;
     }
 
     public string PlaceholderText
