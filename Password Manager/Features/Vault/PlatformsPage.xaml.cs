@@ -23,11 +23,20 @@ public sealed partial class PlatformsPage : Page
 
             PlatformList.ItemsSource = platforms;
             EmptyText.Visibility = platforms.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ListBorder.Visibility = platforms.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
         catch (Exception)
         {
             NotificationService.Show("No se pudieron cargar tus plataformas.", InfoBarSeverity.Error);
         }
+    }
+
+    // Se ejecuta al preparar cada fila: la última no lleva línea inferior.
+    private void PlatformList_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        bool isLast = args.ItemIndex == sender.Items.Count - 1;
+
+        args.ItemContainer.BorderThickness = new Thickness(0, 0, 0, isLast ? 0 : 1);
     }
 
     private void AddButton_Click(object sender, RoutedEventArgs e)
