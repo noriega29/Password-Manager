@@ -1,31 +1,50 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
-using Microsoft.UI.Xaml.Data;
-using Microsoft.UI.Xaml.Input;
-using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Navigation;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
+using Password_Manager.Common;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+namespace Password_Manager.Features.Vault;
 
-namespace Password_Manager.Features.Vault
+public sealed partial class AddPasswordPage : Page
 {
-    /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
-    /// </summary>
-    public sealed partial class AddPasswordPage : Page
+    public AddPasswordPage()
     {
-        public AddPasswordPage()
+        InitializeComponent();
+    }
+
+    private void AddButton_Click(object sender, RoutedEventArgs e)
+    {
+        FormError.Visibility = Visibility.Collapsed;
+
+        if (string.IsNullOrWhiteSpace(UsernameBox.Text) ||
+            string.IsNullOrEmpty(PasswordBox.Password) ||
+            string.IsNullOrWhiteSpace(SiteBox.Text))
         {
-            InitializeComponent();
+            ShowError("Completa los campos obligatorios.");
+            return;
         }
+
+        try
+        {
+            if (!VaultService.AddEntry(UsernameBox.Text, PasswordBox.Password, SiteBox.Text, NoteBox.Text))
+            {
+                ShowError("No se pudo guardar. Inténtalo de nuevo.");
+                return;
+            }
+        }
+        catch (Exception)
+        {
+            // Un error sin atrapar en un botón cerraría la app.
+            ShowError("No se pudo guardar. Inténtalo de nuevo.");
+            return;
+        }
+
+        NotificationService.Show("Contraseña guardada.", InfoBarSeverity.Success);
+        Frame.GoBack();
+    }
+
+    private void ShowError(string message)
+    {
+        FormError.Text = message;
+        FormError.Visibility = Visibility.Visible;
     }
 }
