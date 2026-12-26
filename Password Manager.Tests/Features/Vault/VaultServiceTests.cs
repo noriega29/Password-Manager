@@ -72,5 +72,27 @@ namespace Password_Manager.Tests.Features.Vault
             Assert.AreEqual("youtube.com", platforms[1].Name);
             Assert.AreEqual("2 contraseñas", platforms[1].CountText);
         }
+
+        [TestMethod]
+        public void GetEntries_ReturnsOnlyTheOwnersEntries()
+        {
+            using AppDbContext db = new AppDbContext();
+            User owner = new User { Username = "dueño" };
+            User other = new User { Username = "otro" };
+            db.Users.AddRange(owner, other);
+            db.SaveChanges();
+
+            SessionService.Start(owner.Id, owner.Username, VaultCrypto.GenerateDataKey());
+            VaultService.AddEntry("matt", "clave1", "youtube.com", "mi nota");
+            int platformId = VaultService.GetPlatforms()[0].Id;
+
+            PasswordItem item = VaultService.GetEntries(platformId).Single();
+            Assert.AreEqual("matt", item.Username);
+            Assert.AreEqual("mi nota", item.Note);
+
+            // Otra cuenta no puede ver esa plataforma.
+            SessionService.Start(other.Id, other.Username, VaultCrypto.GenerateDataKey());
+            Assert.AreEqual(0, VaultService.GetEntries(platformId).Count);
+        }
     }
 }

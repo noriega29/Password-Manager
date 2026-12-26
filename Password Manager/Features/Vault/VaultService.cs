@@ -68,6 +68,28 @@ public static class VaultService
             .ToList();
     }
 
+    // Contraseñas de una plataforma del usuario actual, de la más antigua a la más nueva.
+    public static List<PasswordItem> GetEntries(int platformId)
+    {
+        byte[] key = SessionService.GetDataKey();
+        int userId = SessionService.CurrentUserId!.Value;
+
+        using AppDbContext db = new AppDbContext();
+
+        return db.PasswordEntries
+            .Where(e => e.PlatformId == platformId
+                && db.Platforms.Any(p => p.Id == platformId && p.UserId == userId))
+            .OrderBy(e => e.Id)
+            .Select(e => new { e.Id, e.Username, e.Url, e.Note })
+            .AsEnumerable()
+            .Select(e => new PasswordItem(
+                e.Id,
+                VaultCrypto.DecryptText(e.Username, key),
+                VaultCrypto.DecryptText(e.Url, key),
+                e.Note is null ? null : VaultCrypto.DecryptText(e.Note, key)))
+            .ToList();
+    }
+
     // Devuelve la plataforma del usuario con ese nombre; si no existe, la crea.
     public static Platform FindOrCreatePlatform(AppDbContext db, int userId, string name, byte[] key)
     {
