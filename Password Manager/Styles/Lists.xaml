@@ -6,9 +6,11 @@
     <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
             <SolidColorBrush x:Key="TableBorderBrush" Color="#26000000" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#08000000" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
             <SolidColorBrush x:Key="TableBorderBrush" Color="#26FFFFFF" />
+            <SolidColorBrush x:Key="CardBackgroundBrush" Color="#0AFFFFFF" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

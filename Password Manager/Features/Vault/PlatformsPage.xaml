@@ -50,12 +50,14 @@
             BorderBrush="{ThemeResource TableBorderBrush}"
             BorderThickness="1"
             CornerRadius="8">
+            
             <ListView
                 x:Name="PlatformList"
                 ContainerContentChanging="PlatformList_ContainerContentChanging"
                 IsItemClickEnabled="True"
                 ItemContainerStyle="{StaticResource TableRowStyle}"
-                SelectionMode="None">
+                SelectionMode="None"
+                ItemClick="PlatformList_ItemClick">
 
                 <ListView.ItemContainerTransitions>
                     <TransitionCollection />

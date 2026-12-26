@@ -43,4 +43,9 @@ public sealed partial class PlatformsPage : Page
     {
         Frame.Navigate(typeof(AddPasswordPage));
     }
+
+    private void PlatformList_ItemClick(object sender, ItemClickEventArgs e)
+    {
+        Frame.Navigate(typeof(EntriesPage), (PlatformSummary)e.ClickedItem);
+    }
 }
