@@ -51,6 +51,23 @@ public static class VaultService
         }
     }
 
+    // Descifra una sola contraseña, solo cuando se pide. Null si no es del usuario actual.
+    public static string? GetPassword(int entryId)
+    {
+        byte[] key = SessionService.GetDataKey();
+        int userId = SessionService.CurrentUserId!.Value;
+
+        using AppDbContext db = new AppDbContext();
+
+        byte[]? encrypted = db.PasswordEntries
+            .Where(e => e.Id == entryId
+                && db.Platforms.Any(p => p.Id == e.PlatformId && p.UserId == userId))
+            .Select(e => e.Password)
+            .SingleOrDefault();
+
+        return encrypted is null ? null : VaultCrypto.DecryptText(encrypted, key);
+    }
+
     // Plataformas del usuario actual, en orden alfabético.
     public static List<PlatformSummary> GetPlatforms()
     {

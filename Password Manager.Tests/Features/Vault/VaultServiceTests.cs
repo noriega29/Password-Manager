@@ -89,10 +89,12 @@ namespace Password_Manager.Tests.Features.Vault
             PasswordItem item = VaultService.GetEntries(platformId).Single();
             Assert.AreEqual("matt", item.Username);
             Assert.AreEqual("mi nota", item.Note);
+            Assert.AreEqual("clave1", VaultService.GetPassword(item.Id));
 
             // Otra cuenta no puede ver esa plataforma.
             SessionService.Start(other.Id, other.Username, VaultCrypto.GenerateDataKey());
             Assert.AreEqual(0, VaultService.GetEntries(platformId).Count);
+            Assert.IsNull(VaultService.GetPassword(item.Id));
         }
     }
 }
