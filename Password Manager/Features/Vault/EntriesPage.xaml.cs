@@ -10,9 +10,9 @@ namespace Password_Manager.Features.Vault;
 public sealed partial class EntriesPage : Page
 {
     private const string Dots = "●●●●●●●●●●";
-
     // La fila que tiene la contraseña visible, si hay alguna.
     private Grid? _revealedRow;
+    private int _platformId;
 
     public EntriesPage()
     {
@@ -41,14 +41,8 @@ public sealed partial class EntriesPage : Page
         InitialText.Text = platform.Initial;
         IconBrush.Color = PlatformColors.For(platform.Name);
 
-        try
-        {
-            EntryList.ItemsSource = VaultService.GetEntries(platform.Id);
-        }
-        catch (Exception)
-        {
-            NotificationService.Show("No se pudieron cargar las contraseñas.", InfoBarSeverity.Error);
-        }
+        _platformId = platform.Id;
+        LoadEntries();
     }
 
     private void CopyUsername_Click(object sender, RoutedEventArgs e)
@@ -178,6 +172,60 @@ public sealed partial class EntriesPage : Page
         catch (Exception)
         {
             NotificationService.Show("No se pudo abrir la dirección.", InfoBarSeverity.Error);
+        }
+    }
+
+    private void LoadEntries()
+    {
+        _revealedRow = null;
+
+        try
+        {
+            List<PasswordItem> entries = VaultService.GetEntries(_platformId);
+            EntryList.ItemsSource = entries;
+
+            // Sin contraseñas, la plataforma ya no existe: se vuelve a la lista.
+            if (entries.Count == 0 && Frame.CanGoBack) Frame.GoBack();
+        }
+        catch (Exception)
+        {
+            NotificationService.Show("No se pudieron cargar las contraseñas.", InfoBarSeverity.Error);
+        }
+    }
+
+    private async void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        int entryId = (int)((Button)sender).Tag;
+
+        try
+        {
+            HideRevealed();
+
+            ContentDialog dialog = new ContentDialog
+            {
+                XamlRoot = XamlRoot,
+                RequestedTheme = ActualTheme,
+                Title = "Eliminar contraseña",
+                Content = "¿Estás seguro de que deseas borrar esta contraseña?",
+                PrimaryButtonText = "Sí",
+                CloseButtonText = "No",
+                DefaultButton = ContentDialogButton.Close
+            };
+
+            if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
+
+            if (!VaultService.DeleteEntry(entryId))
+            {
+                NotificationService.Show("No se pudo eliminar.", InfoBarSeverity.Error);
+                return;
+            }
+
+            NotificationService.Show("Contraseña eliminada.", InfoBarSeverity.Success);
+            LoadEntries();
+        }
+        catch (Exception)
+        {
+            NotificationService.Show("No se pudo eliminar.", InfoBarSeverity.Error);
         }
     }
 }

@@ -96,5 +96,26 @@ namespace Password_Manager.Tests.Features.Vault
             Assert.AreEqual(0, VaultService.GetEntries(platformId).Count);
             Assert.IsNull(VaultService.GetPassword(item.Id));
         }
+
+        [TestMethod]
+        public void DeleteEntry_LastOne_RemovesThePlatform()
+        {
+            using AppDbContext db = new AppDbContext();
+            User user = new User { Username = "prueba" };
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            SessionService.Start(user.Id, user.Username, VaultCrypto.GenerateDataKey());
+            VaultService.AddEntry("matt", "clave1", "youtube.com", null);
+            VaultService.AddEntry("otro", "clave2", "youtube.com", null);
+            int platformId = VaultService.GetPlatforms()[0].Id;
+            List<PasswordItem> items = VaultService.GetEntries(platformId);
+
+            Assert.IsTrue(VaultService.DeleteEntry(items[0].Id));
+            Assert.AreEqual(1, db.Platforms.Count());
+
+            Assert.IsTrue(VaultService.DeleteEntry(items[1].Id));
+            Assert.AreEqual(0, db.Platforms.Count());
+        }
     }
 }

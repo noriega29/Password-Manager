@@ -68,6 +68,38 @@ public static class VaultService
         return encrypted is null ? null : VaultCrypto.DecryptText(encrypted, key);
     }
 
+    // Borra una contraseña del usuario actual, y su plataforma si queda vacía.
+    public static bool DeleteEntry(int entryId)
+    {
+        int userId = SessionService.CurrentUserId!.Value;
+
+        try
+        {
+            using AppDbContext db = new AppDbContext();
+            using var transaction = db.Database.BeginTransaction();
+
+            PasswordEntry? entry = db.PasswordEntries.SingleOrDefault(e => e.Id == entryId
+                && db.Platforms.Any(p => p.Id == e.PlatformId && p.UserId == userId));
+
+            if (entry is null) return false;
+
+            db.PasswordEntries.Remove(entry);
+            db.SaveChanges();
+
+            if (!db.PasswordEntries.Any(e => e.PlatformId == entry.PlatformId))
+            {
+                db.Platforms.Where(p => p.Id == entry.PlatformId).ExecuteDelete();
+            }
+
+            transaction.Commit();
+            return true;
+        }
+        catch (Exception ex) when (ex is DbUpdateException or SqliteException)
+        {
+            return false;
+        }
+    }
+
     // Plataformas del usuario actual, en orden alfabético.
     public static List<PlatformSummary> GetPlatforms()
     {
