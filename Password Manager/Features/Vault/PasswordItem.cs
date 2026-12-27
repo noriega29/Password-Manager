@@ -7,6 +7,4 @@ public sealed class PasswordItem(int id, string username, string url, string? no
     public string Username { get; } = username;
     public string Url { get; } = url;
     public string? Note { get; } = note;
-
-    public bool CanOpen => PlatformName.ToWebAddress(Url) is not null;
 }

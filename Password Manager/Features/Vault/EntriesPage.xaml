@@ -7,6 +7,7 @@
     xmlns:ui="using:Noriega.UI.Components.Buttons"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:controls="using:Noriega.UI.Components.Inputs"
     mc:Ignorable="d">
 
     <Grid>
@@ -68,7 +69,6 @@
                                     </ui:Button>
                                 </StackPanel>
 
-                                <!-- Aquí va tu Grid de dos columnas, sin cambios -->
                                 <Grid ColumnSpacing="24" RowSpacing="12">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />
@@ -79,95 +79,11 @@
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
 
-                                    <Grid ColumnSpacing="4">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
+                                    <controls:TextBoxCopy Header="Usuario" IsSensitive="True" Text="{x:Bind Username}" />
 
-                                        <TextBox Header="Usuario" IsReadOnly="True" Text="{x:Bind Username}" />
+                                    <controls:TextBoxOpen Grid.Column="1" Header="Url o sitio" Text="{x:Bind Url}" />
 
-                                        <ui:Button
-                                            Grid.Column="1"
-                                            VerticalAlignment="Bottom"
-                                            Click="CopyUsername_Click"
-                                            Role="Inverse"
-                                            Tag="{x:Bind Username}"
-                                            ToolTipService.ToolTip="Copiar usuario"
-                                            Variant="Text">
-
-                                            <Grid>
-                                                <PathIcon Data="{Binding Source={StaticResource CopyIconData}}" />
-                                                <PathIcon Data="{Binding Source={StaticResource Check2IconData}}" Visibility="Collapsed" />
-                                            </Grid>
-                                        </ui:Button>
-                                    </Grid>
-
-                                    <Grid Grid.Column="1" ColumnSpacing="4">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-
-                                        <TextBox Header="Url o sitio" IsReadOnly="True" Text="{x:Bind Url}" />
-
-                                        <ui:Button
-                                            Grid.Column="1"
-                                            VerticalAlignment="Bottom"
-                                            Click="OpenSite_Click"
-                                            IsEnabled="{x:Bind CanOpen}"
-                                            Role="Inverse"
-                                            Tag="{x:Bind Url}"
-                                            ToolTipService.ToolTip="Abrir en el navegador"
-                                            Variant="Text">
-                                            
-                                            <PathIcon Data="{Binding Source={StaticResource BoxArrowUpRightIconData}}" />
-                                        </ui:Button>
-                                    </Grid>
-
-                                    <Grid Grid.Row="1" ColumnSpacing="4" LostFocus="PasswordRow_LostFocus">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-
-                                        <TextBox
-                                            CopyingToClipboard="Password_CopyingToClipboard"
-                                            Header="Contraseña"
-                                            IsReadOnly="True"
-                                            Text="●●●●●●●●●●" />
-
-                                        <ui:Button
-                                            Grid.Column="1"
-                                            VerticalAlignment="Bottom"
-                                            Click="RevealPassword_Click"
-                                            Role="Inverse"
-                                            Tag="{x:Bind Id}"
-                                            ToolTipService.ToolTip="Mostrar u ocultar"
-                                            Variant="Text">
-
-                                            <Grid>
-                                                <PathIcon Data="{Binding Source={StaticResource EyeIconData}}" />
-                                                <PathIcon Data="{Binding Source={StaticResource EyeSlashIconData}}" Visibility="Collapsed" />
-                                            </Grid>
-                                        </ui:Button>
-
-                                        <ui:Button
-                                            Grid.Column="2"
-                                            VerticalAlignment="Bottom"
-                                            Click="CopyPassword_Click"
-                                            Role="Inverse"
-                                            Tag="{x:Bind Id}"
-                                            ToolTipService.ToolTip="Copiar contraseña"
-                                            Variant="Text">
-
-                                            <Grid>
-                                                <PathIcon Data="{Binding Source={StaticResource CopyIconData}}" />
-                                                <PathIcon Data="{Binding Source={StaticResource Check2IconData}}" Visibility="Collapsed" />
-                                            </Grid>
-                                        </ui:Button>
-                                    </Grid>
+                                    <controls:TextBoxSecret Grid.Row="1" Header="Contraseña" Key="{x:Bind Id}" />
 
                                     <TextBox
                                         Grid.Row="1"
