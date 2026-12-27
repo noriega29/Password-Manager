@@ -117,5 +117,24 @@ namespace Password_Manager.Tests.Features.Vault
             Assert.IsTrue(VaultService.DeleteEntry(items[1].Id));
             Assert.AreEqual(0, db.Platforms.Count());
         }
+
+        [TestMethod]
+        public void UpdateEntry_NewSite_MovesTheEntry()
+        {
+            using AppDbContext db = new AppDbContext();
+            User user = new User { Username = "prueba" };
+            db.Users.Add(user);
+            db.SaveChanges();
+
+            SessionService.Start(user.Id, user.Username, VaultCrypto.GenerateDataKey());
+            VaultService.AddEntry("matt", "clave1", "youtube.com", null);
+            int entryId = VaultService.GetEntries(VaultService.GetPlatforms()[0].Id)[0].Id;
+
+            Assert.IsTrue(VaultService.UpdateEntry(entryId, "matt", "clave2", "github.com", null));
+
+            PlatformSummary platform = VaultService.GetPlatforms().Single();
+            Assert.AreEqual("github.com", platform.Name);
+            Assert.AreEqual("clave2", VaultService.GetPassword(entryId));
+        }
     }
 }

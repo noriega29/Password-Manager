@@ -49,10 +49,12 @@
                             <StackPanel>
                                 <StackPanel Margin="0,-8,-8,0" HorizontalAlignment="Right" Orientation="Horizontal">
                                     <ui:Button
-                                        IsEnabled="False"
                                         Role="Inverse"
                                         ToolTipService.ToolTip="Editar"
-                                        Variant="Text">
+                                        Variant="Text"
+                                        Click="Edit_Click"
+                                        Tag="{x:Bind}">
+                                        
                                         <PathIcon Data="{Binding Source={StaticResource PencilIconData}}" />
                                     </ui:Button>
 

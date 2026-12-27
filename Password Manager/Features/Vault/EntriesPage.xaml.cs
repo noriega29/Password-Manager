@@ -185,7 +185,14 @@ public sealed partial class EntriesPage : Page
             EntryList.ItemsSource = entries;
 
             // Sin contraseñas, la plataforma ya no existe: se vuelve a la lista.
-            if (entries.Count == 0 && Frame.CanGoBack) Frame.GoBack();
+            if (entries.Count == 0)
+            {
+                // Se pide para después, por si la pantalla todavía se está abriendo.
+                DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (Frame?.CanGoBack == true) Frame.GoBack();
+                });
+            }
         }
         catch (Exception)
         {
@@ -227,5 +234,10 @@ public sealed partial class EntriesPage : Page
         {
             NotificationService.Show("No se pudo eliminar.", InfoBarSeverity.Error);
         }
+    }
+
+    private void Edit_Click(object sender, RoutedEventArgs e)
+    {
+        Frame.Navigate(typeof(AddPasswordPage), (PasswordItem)((Button)sender).Tag);
     }
 }

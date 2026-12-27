@@ -51,6 +51,52 @@ public static class VaultService
         }
     }
 
+    // Actualiza una contraseña del usuario actual; si cambia el sitio, la mueve de plataforma.
+    public static bool UpdateEntry(int entryId, string username, string password, string site, string? note)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(username);
+        ArgumentException.ThrowIfNullOrEmpty(password);
+        ArgumentException.ThrowIfNullOrWhiteSpace(site);
+
+        byte[] key = SessionService.GetDataKey();
+        int userId = SessionService.CurrentUserId!.Value;
+
+        try
+        {
+            using AppDbContext db = new AppDbContext();
+            using var transaction = db.Database.BeginTransaction();
+
+            PasswordEntry? entry = db.PasswordEntries.SingleOrDefault(e => e.Id == entryId
+                && db.Platforms.Any(p => p.Id == e.PlatformId && p.UserId == userId));
+
+            if (entry is null) return false;
+
+            int oldPlatformId = entry.PlatformId;
+            Platform platform = FindOrCreatePlatform(db, userId, PlatformName.FromSite(site), key);
+
+            entry.PlatformId = platform.Id;
+            entry.Username = VaultCrypto.EncryptText(username.Trim(), key);
+            entry.Password = VaultCrypto.EncryptText(password, key);
+            entry.Url = VaultCrypto.EncryptText(site.Trim(), key);
+            entry.Note = string.IsNullOrWhiteSpace(note) ? null : VaultCrypto.EncryptText(note, key);
+            entry.UpdatedAt = DateTime.UtcNow;
+            db.SaveChanges();
+
+            // Si se mudó y la plataforma anterior quedó vacía, se borra.
+            if (!db.PasswordEntries.Any(e => e.PlatformId == oldPlatformId))
+            {
+                db.Platforms.Where(p => p.Id == oldPlatformId).ExecuteDelete();
+            }
+
+            transaction.Commit();
+            return true;
+        }
+        catch (Exception ex) when (ex is DbUpdateException or SqliteException)
+        {
+            return false;
+        }
+    }
+
     // Descifra una sola contraseña, solo cuando se pide. Null si no es del usuario actual.
     public static string? GetPassword(int entryId)
     {
