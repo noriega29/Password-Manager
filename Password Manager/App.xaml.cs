@@ -15,7 +15,7 @@ namespace Password_Manager
         {
             InitializeComponent();
 
-            // Todos los TextBoxCopy copian con las reglas de esta app.
+            // Así copian los componentes de la biblioteca: fuera del historial y con sonido.
             ClipboardCopy.Handler = text =>
             {
                 if (!ClipboardService.CopySensitiveText(text))
@@ -28,11 +28,12 @@ namespace Password_Manager
                 return true;
             };
 
-            // La regla también reconoce "youtube.com" sin "https://".
+            // TextBoxOpen abre direcciones con la misma regla que las plataformas ("youtube.com" también vale).
             TextBoxOpen.AddressResolver = PlatformName.ToWebAddress;
             TextBoxOpen.OpenFailed = () =>
                 NotificationService.Show("No se pudo abrir la dirección.", InfoBarSeverity.Error);
 
+            // TextBoxSecret pide cada contraseña solo al mostrarla o copiarla.
             TextBoxSecret.SecretProvider = key => VaultService.GetPassword((int)key);
             TextBoxSecret.Failed = () =>
                 NotificationService.Show("No se pudo obtener la contraseña.", InfoBarSeverity.Error);

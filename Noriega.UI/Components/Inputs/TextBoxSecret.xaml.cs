@@ -87,7 +87,7 @@ public sealed partial class TextBoxSecret : UserControl
 
     private void OnLostFocus(object sender, RoutedEventArgs e)
     {
-        if (_revealed && !IsInside(FocusManager.GetFocusedElement(XamlRoot))) SetRevealed(null);
+        if (_revealed && XamlRoot is not null && !IsInside(FocusManager.GetFocusedElement(XamlRoot))) SetRevealed(null);
     }
 
     private bool IsInside(object? element)
