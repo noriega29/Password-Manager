@@ -52,7 +52,11 @@ public sealed partial class PasswordField : UserControl
     public string Password
     {
         get => InnerBox.Password;
-        set => InnerBox.Password = value;
+        set
+        {
+            InnerBox.Password = value;
+            UpdateRevealButton(); // El evento puede no llegar si la pantalla aún está cargando.
+        }
     }
 
     // Pone el cursor dentro del campo. Se usa este método y no Focus(), que enfocaría el contenedor.
@@ -63,6 +67,13 @@ public sealed partial class PasswordField : UserControl
 
     private void InnerBox_PasswordChanged(object sender, RoutedEventArgs e)
     {
+        UpdateRevealButton();
+        PasswordChanged?.Invoke(this, e);
+    }
+
+    // El ojito solo se ve si hay algo que mostrar.
+    private void UpdateRevealButton()
+    {
         bool hasPassword = !string.IsNullOrEmpty(InnerBox.Password);
 
         RevealButton.Visibility = hasPassword ? Visibility.Visible : Visibility.Collapsed;
@@ -71,8 +82,6 @@ public sealed partial class PasswordField : UserControl
         {
             SetRevealed(false);
         }
-
-        PasswordChanged?.Invoke(this, e);
     }
 
     // Un clic en el encabezado pone el cursor en el campo.
