@@ -1,0 +1,27 @@
+Copyright (c) 2026 noriega29. All rights reserved.
+
+This source code is published so that anyone can review and audit it.
+It is NOT open source.
+
+Exception: the Noriega.UI folder is licensed under the MIT License. See
+Noriega.UI/LICENSE. The terms below do not apply to it.
+
+You may:
+- Read the source code.
+- Download, build and run it on your own devices, only to review or audit it.
+- Modify your own local copy, only as needed to test it.
+- Quote short excerpts in security reports, reviews or articles.
+
+Without prior written permission from the copyright holder, you may not:
+- Distribute or publish copies of the code, modified or not, or builds of it.
+- Use the code, or any part of it, in other projects or products.
+- Use the software for any other purpose, including commercial use.
+- Use the project's name, illustrations or icons.
+
+Rights that GitHub's Terms of Service grant to other users, such as viewing
+and forking this repository on GitHub, are not affected. Third-party
+components remain under their own licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. THE COPYRIGHT
+HOLDER IS NOT LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM THE SOFTWARE OR
+ITS USE.
