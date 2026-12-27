@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Noriega.UI.Components.Inputs.TextBoxCopy"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Noriega.UI.Components.Inputs"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:Noriega.UI.Components.Buttons"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///Noriega.UI/Icons/Icons.xaml" />
+    </UserControl.Resources>
+
+    <Grid>
+        <!-- El espacio de la derecha es para el botón. -->
+        <TextBox
+            x:Name="InnerBox"
+            Padding="10,5,36,6"
+            CopyingToClipboard="InnerBox_CopyingToClipboard"
+            IsReadOnly="True" />
+
+        <Button
+            Margin="0,0,4,2"
+            Padding="6"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            AutomationProperties.Name="Copiar"
+            Background="Transparent"
+            BorderThickness="0"
+            Click="CopyButton_Click"
+            ToolTipService.ToolTip="Copiar">
+            
+            <Grid>
+                <PathIcon x:Name="CopyIcon" Data="{Binding Source={StaticResource CopyIconData}}" />
+                <PathIcon
+                    x:Name="CheckIcon"
+                    Data="{Binding Source={StaticResource Check2IconData}}"
+                    Visibility="Collapsed" />
+            </Grid>
+        </Button>
+    </Grid>
+</UserControl>
