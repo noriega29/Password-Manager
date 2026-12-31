@@ -14,6 +14,10 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
 
+        // El nombre de la app sale de AppInfo
+        Title = AppInfo.Name;
+        AppNameText.Text = AppInfo.Name;
+
         AppSettings settings = SettingsService.Load();
         ThemeService.Initialize((FrameworkElement)Content, settings.ThemeId, settings.AccentId);
 

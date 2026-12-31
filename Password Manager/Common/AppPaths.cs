@@ -2,7 +2,6 @@
 
 public static class AppPaths
 {
-    private const string AppFolderName = "Password Manager";
     private const string PortableMarkerFileName = "portable.txt";
     private const string PortableDataFolderName = "UserData";
 
@@ -15,7 +14,8 @@ public static class AppPaths
         ? Path.Combine(AppContext.BaseDirectory, PortableDataFolderName)
         : Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            AppFolderName);
+            AppInfo.Brand,
+            AppInfo.Product);
 
     public static string DatabasePath => Path.Combine(DataDirectory, "vault.db");
     public static string SettingsPath => Path.Combine(DataDirectory, "settings.json");

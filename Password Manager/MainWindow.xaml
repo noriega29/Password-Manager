@@ -7,7 +7,6 @@
     xmlns:local="using:Password_Manager"
     xmlns:ui="using:Noriega.UI.Components.Buttons"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    Title="Password Manager"
     mc:Ignorable="d">
     
     <Window.SystemBackdrop>
@@ -52,7 +51,7 @@
                     </ui:Button>
 
                     <!-- Nombre de la app -->
-                    <TextBlock Text="Password Manager" VerticalAlignment="Center"
+                    <TextBlock x:Name="AppNameText" VerticalAlignment="Center"
                         Style="{StaticResource CaptionTextBlockStyle}" />
                 </StackPanel>
             </TitleBar.LeftHeader>
