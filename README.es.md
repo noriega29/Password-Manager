@@ -1,4 +1,4 @@
-# Password Manager
+# NorGuete: Password Manager
 
 Gestor de contraseñas de escritorio para Windows, con almacenamiento local y sin depender de servicios de terceros.
 
@@ -25,7 +25,7 @@ Gestor de contraseñas de escritorio para Windows, con almacenamiento local y si
 
 ## Dónde se guardan los datos
 
-En `%LocalAppData%\Password Manager` (`vault.db`, `settings.json` y `Backups`).
+En `%LocalAppData%\NorGuete\Password Manager` (`vault.db`, `settings.json` y `Backups`).
 
 **Modo portable:** si existe un archivo `portable.txt` junto al `.exe`, los datos se guardan en la carpeta `UserData`, al lado de la app.
 

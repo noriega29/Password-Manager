@@ -1,4 +1,4 @@
-# Password Manager
+# NorGuete: Password Manager
 
 **English** | [Español](README.es.md)
 
@@ -27,7 +27,7 @@ The app interface is in Spanish.
 
 ## Where data is stored
 
-In `%LocalAppData%\Password Manager` (`vault.db`, `settings.json` and `Backups`).
+In `%LocalAppData%\NorGuete\Password Manager` (`vault.db`, `settings.json` and `Backups`).
 
 **Portable mode:** if a `portable.txt` file sits next to the `.exe`, data is stored in the `UserData` folder beside the app.
 
